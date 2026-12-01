@@ -13,7 +13,7 @@ The single `index.html` is one document that always shows **everything** (every 
 - **Single-page static site**: Built with semantic HTML5 structure
 - **CSS Architecture**:
   - `assets/css/common.css` - Global CSS reset (removes default margins, padding, list styles)
-  - `assets/css/style.css` - Main layout and component styles with absolute positioning for header elements
+  - `assets/css/style.css` - Main layout and component styles
 - **Asset Organization**:
   - `assets/font/noto/` - Korean Noto Sans font files for proper Korean text rendering
   - `assets/bower_components/components-font-awesome/` - Font Awesome icons for contact info
@@ -40,9 +40,8 @@ No linting, building, or testing commands are configured - this is a pure static
 
 ## Key Design Patterns
 
-- **Layout Strategy**: Uses absolute positioning for header elements (h1, name, job title) with precise pixel positioning
+- **Layout Strategy**: The header is a flex row (`.contact-container`) holding the name (`h2`), job title (`h3`) and contact list. The absolutely positioned `header h1`, `.name-container` and `.job-container` rules in `style.css` style markup that is commented out in `index.html`
 - **Typography Hierarchy**:
-  - h1 (42px) - Main "Résumé" title
   - h2 (24px) - Section headings (경력사항, 프로젝트, 기술스택)
   - h3 (18px) - Sub-headings within sections
 - **List Styling Conflict**: `common.css` removes all list styles globally (`list-style: none`), but `style.css` adds disc bullets for experience details (`list-style: disc`) and circle bullets for nested lists (`list-style: circle !important`). When editing lists, be aware of this override pattern.
@@ -75,7 +74,7 @@ The resume contains these main sections:
   - Vertical rhythm is tightened (header/section/footer padding, sub-bullet gap 10→3px) so the printout does not spill a lone footer onto an extra page. Print rules that fight `#main ul li` must carry `#main` too — the id selector wins otherwise (this bit us once)
   - `#main .resume-item h2 { top: 0 }` — the screen value `-10px` clips the section heading when a section starts a new page
   - Break rules: `break-inside: avoid` on bullet groups (`.detail > li`), skills rows, and the intro; `break-after: avoid` on entry headings so a company/project title never ends a page alone. Deliberately **not** on tall blocks (a company entry, a whole section): an unbreakable block taller than the space left is pushed to the next page and leaves a blank gap
-  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (single full page, after the personal blog and One-Click RSS entries were removed): 4 A4 pages, selectable text, the last page carries real content (skills through education, footer), not a lone footer. Earlier baseline 2026-09-12: compact 2 / full 4 pages, same result with an extra 10mm user margin on all sides
+  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (single full page, after the personal blog and One-Click RSS entries were removed): 4 A4 pages, selectable text, the last page carries real content (skills through education, footer), not a lone footer
   - Cmd+P checklist for the user: 용지 A4, 여백 "기본값" (Chrome takes the `@page` values), 배율 "기본값", "머리글 및 바닥글" 체크 해제 (otherwise the browser prints date/URL into the 10mm band), "배경 그래픽" not needed. After any layout or spacing change, re-run the measurement above — page count is the regression test
 
 ## Content Writing Guidelines
