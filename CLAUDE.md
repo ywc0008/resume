@@ -17,7 +17,7 @@ The single `index.html` is the source for **two documents**: the 1–2 page 이�
 - **Asset Organization**:
   - `assets/font/noto/` - Korean Noto Sans font files for proper Korean text rendering
   - `assets/bower_components/components-font-awesome/` - Font Awesome icons for contact info
-  - `assets/img/` - Profile images and favicon
+  - `assets/img/` - Favicon, plus `profile.jpg` kept only for PDF exports whose application form requires a photo (not referenced by `index.html`)
 
 ## Development Commands
 
@@ -40,7 +40,7 @@ No linting, building, or testing commands are configured - this is a pure static
 
 ## Key Design Patterns
 
-- **Layout Strategy**: Uses absolute positioning for header elements (h1, name, job title, profile picture) with precise pixel positioning
+- **Layout Strategy**: Uses absolute positioning for header elements (h1, name, job title) with precise pixel positioning
 - **Typography Hierarchy**:
   - h1 (42px) - Main "Résumé" title
   - h2 (24px) - Section headings (경력사항, 프로젝트, 기술스택)
@@ -53,7 +53,7 @@ No linting, building, or testing commands are configured - this is a pure static
 The page renders in two modes (compact 이력서 by default / full 경력기술서 with `?full` — see Content Writing Guidelines → Two Outputs from One Source). The section list below is the full view; the default compact view hides sub-bullets and `.career-only` elements.
 
 The resume contains these main sections:
-- **Header**: Contact info, profile picture, name/title with flexbox layout and absolute positioning
+- **Header**: Name/title and contact info with flexbox layout. No profile photo (see Keyword & ATS Strategy → Contact info)
 - **자기소개 (Introduction)**: Personal introduction paragraph in `<p class="introduction">`
 - **경력사항 (Experience)**: Work history with company names, dates, and nested bullet-point details
 - **프로젝트 (Projects)**: Project listings with URLs, descriptions, and technology stacks (uses `experience` class structure)
@@ -163,7 +163,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - Mirror the language of the target job description in Skills, and repeat the same keywords naturally in Experience bullets. Some ATS weight a skill by frequency and by which section it appears in — but never keyword-stuff; a human reads it next
 - Spell out abbreviations at least once (e.g., "Amazon Web Services (AWS)")
 - To generalize across a role type: collect 3–5 job descriptions, run a word-frequency pass, and make sure the recurring keywords with real experience behind them appear in the resume
-- Contact info: name at the very top; personal email; GitHub and personal site are good-to-haves. TIH also lists phone, city, and LinkedIn — **Repo decision**: this is a public web page, so phone/address are omitted; add them to the PDF export for a specific application if required
+- Contact info: name at the very top; personal email; GitHub and personal site are good-to-haves. TIH also lists phone, city, and LinkedIn — **Repo decision**: this is a public web page, so phone/address are omitted; add them to the PDF export for a specific application if required. **Repo decision (2026-12-01)**: no profile photo either, for the same reason (personal data on a public page), and it carries nothing an ATS can read. TIH's contact-info list has no photo. `assets/img/profile.jpg` is kept for applications whose own form requires one; do not re-add it to `index.html`
 
 ### Format & Delivery (guide rules that apply when exporting the 이력서 — the compact view — to PDF)
 
