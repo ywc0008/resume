@@ -75,7 +75,7 @@ The resume contains these main sections:
   - Vertical rhythm is tightened (header/section/footer padding, sub-bullet gap 10→3px) so the printout does not spill a lone footer onto an extra page. Print rules that fight `#main ul li` must carry `#main` too — the id selector wins otherwise (this bit us once)
   - `#main .resume-item h2 { top: 0 }` — the screen value `-10px` clips the section heading when a section starts a new page
   - Break rules: `break-inside: avoid` on bullet groups (`.detail > li`), skills rows, and the intro; `break-after: avoid` on entry headings so a company/project title never ends a page alone. Deliberately **not** on tall blocks (a company entry, a whole section): an unbreakable block taller than the space left is pushed to the next page and leaves a blank gap
-  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-01 (single full page): 5 A4 pages, selectable text, the last page carries real content (awards, education, footer), not a lone footer. Earlier baseline 2026-09-12: compact 2 / full 4 pages, same result with an extra 10mm user margin on all sides
+  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (single full page, after the personal blog and One-Click RSS entries were removed): 4 A4 pages, selectable text, the last page carries real content (skills through education, footer), not a lone footer. Earlier baseline 2026-09-12: compact 2 / full 4 pages, same result with an extra 10mm user margin on all sides
   - Cmd+P checklist for the user: 용지 A4, 여백 "기본값" (Chrome takes the `@page` values), 배율 "기본값", "머리글 및 바닥글" 체크 해제 (otherwise the browser prints date/URL into the 10mm band), "배경 그래픽" not needed. After any layout or spacing change, re-run the measurement above — page count is the regression test
 
 ## Content Writing Guidelines
@@ -92,7 +92,7 @@ Apply these when writing or reviewing resume **content** (wording, what to inclu
 The page always shows everything: every section, every sub-bullet, on GitHub Pages, on a plain open, and in print. The user chose this over the 2026-09-12 split (a compact 이력서 by default, the full 경력기술서 only at `?full`), because the compact default hid most of the content from anyone who did not know about `?full`.
 
 - **Do not reintroduce a condensed view** (`career-only`, `only-full` / `only-compact`, a `?full` script, a toggle link) unless the user asks for one. Old `?full` links still work: the parameter is ignored and the same full page renders
-- **Length trade-off, accepted on purpose**: printed, the page is 5 A4 pages, against the guides' "1 page under 5 years, 2 max". If one application needs a 1–2 page version, make it for that application and do not change this page to fit
+- **Length trade-off, accepted on purpose**: printed, the page is 4 A4 pages (2026-12-02), against the guides' "1 page under 5 years, 2 max". If one application needs a 1–2 page version, make it for that application and do not change this page to fit
 - **Writing rule kept from the split**: a top-level bullet must stand alone (action verb, what, one number, stack). Put the headline metric in the top-level line and let sub-bullets carry the how (approach, secondary numbers, technology detail). Never repeat a sentence across the two levels
 - **Verification after any 경력사항 / 프로젝트 edit**: print `index.html` to PDF and check the text is selectable and the last page is not a lone footer
 
@@ -166,7 +166,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - The guide says to author in Word / Google Docs / Pages / LaTeX so ATS can parse the file, and to avoid design software (Figma, Canva, Photoshop). **Repo decision**: this semantic HTML page is the source of truth and browser print-to-PDF is the export path; that is only acceptable because the output is real text — never render text as images or rely on CSS-generated content to carry information
 - Submit as PDF with **selectable text** — never a screenshot/image. When printing this page to PDF, run the "plain-text test": copy-paste the PDF into a .txt and check nothing is missing, garbled, or reordered
 - Do not rely on headers/footers or decorative graphics to carry information (ATS may drop them)
-- Under 5 years of experience: one page preferred, two maximum. **Repo decision (2026-12-01)**: this page deliberately prints at 5 pages; see One Full Page
+- Under 5 years of experience: one page preferred, two maximum. **Repo decision (2026-12-01)**: this page deliberately prints longer (4 pages as of 2026-12-02); see One Full Page
 
 ### Length & Density
 
@@ -188,7 +188,7 @@ Run this before calling a content edit done:
 - [ ] "프론트엔드 / Front End" appears in title, intro, and each role
 - [ ] 자기소개 starts with the role noun and is under ~50 words
 - [ ] Every 경력 top-level line has a number and names the stack, 3–5 lines per company
-- [ ] Printed to PDF, the text is selectable and the last page is not a lone footer (page count is 5 by decision, see One Full Page)
+- [ ] Printed to PDF, the text is selectable and the last page is not a lone footer (more than 2 pages is accepted, see One Full Page)
 
 ## Editing Guidelines
 
