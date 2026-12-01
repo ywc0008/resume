@@ -132,6 +132,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - Under ~50 words, active voice, action words, and **start with the role noun** ("프론트엔드 개발자 …") — this is the ATS keyword anchor
 - Answer "why am I a fit for this job", not general philosophy. Lead with the strongest selling points (years, stack, domain), then working style
 - TIH suggests turning the section title itself into a < 10-word headline (e.g., "Next.js 기반 서비스 개발 3년차 프론트엔드 개발자"). **Repo decision**: heading stays "자기소개"; put the headline as the first sentence of `.introduction` instead
+- **Repo decision (2026-12-02)**: after the headline, the intro describes **how the user works**, not where. No company / side-project split, no specific metrics ("서버 중복 요청 90%" stays in the bullets; the intro says "정량적 지표를 측정하며 개선"), and no quoted tool slogans (the pstack "go deep first" line was tried and removed). The working style to convey: building the tools that let AI agents run, verify, and review their own work, and tending the codebase with those tools (framed as cultivating, not as blocking bad code); starting bugs from a reproduction and a failing test; improving against measured numbers
 
 ### Projects (프로젝트 / 사이드 프로젝트)
 
