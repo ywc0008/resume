@@ -134,7 +134,7 @@
                                 <li>
                                     <h3>오렌지스퀘어</h3>
                                     <h4 class="company">
-                                        Frontend Developer • 인터널팀
+                                        Frontend Developer
                                     </h4>
                                     <span class="date"
                                         >2025.12 -
@@ -172,44 +172,36 @@
                                             </ul>
                                         </li>
                                         <li>
-                                            어드민 코드베이스를 antd + Tailwind CSS
-                                            v4 + TanStack Query로 표준화(Phase
-                                            1~6)하고 standalone 레포로 분리,
-                                            Vitest 인프라 도입(현재 3,385
-                                            테스트)·SonarQube CI 구축
+                                            프론트엔드 1인으로 운영 어드민 표준화
+                                            기획·진행(30개 규칙·팀 공유 5회), antd
+                                            + Tailwind CSS v4 + TanStack Query로
+                                            통일, 페이지 래퍼 적용 43 → 176/198
                                             <ul>
                                                 <li>
-                                                    Chakra UI·emotion·formik
-                                                    혼재 코드 제거, BFF
-                                                    프록시·SSR prefetch·권한
-                                                    시스템 신설, dead code
-                                                    24파일·불용 패키지 정리
+                                                    BFF 프록시·전역 에러 처리·서버
+                                                    권한 확인을 갖춘 페이지 래퍼와
+                                                    공통 훅·메타 컴포넌트 구축,
+                                                    React cache로 서버 중복 요청
+                                                    약 90% 감소
                                                 </li>
                                                 <li>
-                                                    URL 동기화 공통
-                                                    훅(useFilters/usePagination/useModal)과
-                                                    CrudPageLayout·FormBuilder
-                                                    메타 컴포넌트로 CRUD 화면
-                                                    개발 표준화, React.cache()
-                                                    적용 및 Promise.all
-                                                    병렬화로 서버 중복 요청 90%
-                                                    감소
+                                                    표준화 PR 7건 일괄 롤백 뒤
+                                                    세션·401 원인(프록시 캐시,
+                                                    갱신 루프)을 찾아
+                                                    재설계·재안착
                                                 </li>
                                                 <li>
-                                                    admin 최초 Vitest 도입으로
-                                                    범용 훅/유틸 커버리지 90%+
-                                                    확보, Storybook UI 카탈로그,
-                                                    self-hosted 러너
-                                                    CI(타입체크·린트·영향 테스트
-                                                    선별·SonarQube·standalone
-                                                    기동 게이트) 구축
+                                                    ISMS 대응으로 SSR prefetch
+                                                    전면 제거(페이지 30곳·파일
+                                                    23개)·검색 게이트 도입, use
+                                                    client 페이지 33 → 0
                                                 </li>
                                                 <li>
                                                     모노레포에서 독립 레포로
-                                                    분리·컷오버, ISMS 대응으로
-                                                    SSR prefetch 전면 제거 + 검색
-                                                    게이트 도입(30+ 페이지 서버
-                                                    셸 전환)
+                                                    분리(커밋 3,838개 이력 보존,
+                                                    8차례 동기화 뒤 컷오버),
+                                                    CI·SonarQube·3층 품질 게이트
+                                                    재구축
                                                 </li>
                                             </ul>
                                         </li>
@@ -307,28 +299,39 @@
                                             </ul>
                                         </li>
                                         <li>
-                                            PG 파트너 어드민을 신규 구축하며
-                                            아키텍처·인프라 결정 및 파운데이션
-                                            구현(Vite + React 19 + Tailwind CSS
-                                            v4 + shadcn/ui, S3 + CloudFront)
+                                            PG 파트너 어드민 프론트엔드 단독
+                                            구축(React 19 + Vite + TanStack
+                                            Router·Query + Tailwind CSS v4),
+                                            사용자 화면 15개·단위 테스트 601개
                                             <ul>
                                                 <li>
-                                                    백엔드 토큰 계약 분석으로
-                                                    Next.js BFF 대신 SPA 선택,
-                                                    Amplify 대안으로 S3 +
-                                                    CloudFront 정적 호스팅 확정,
-                                                    정보보호팀과 접근 통제
-                                                    요건(OTP·마스킹·보안성 검토)
-                                                    협의
+                                                    AI 에이전트가 앱을 띄워
+                                                    사용자처럼 조작하고
+                                                    스크린샷·요청 기록을 증거로
+                                                    남기는 검증 환경
+                                                    구축(Playwright, 합성 API),
+                                                    PR에 변경 전·후 화면 첨부
                                                 </li>
                                                 <li>
-                                                    Figma Plugin API로 변수
-                                                    257개를 덤프해
-                                                    3단(프리미티브→시맨틱→shadcn)
-                                                    디자인 토큰 파이프라인 구축,
-                                                    React Compiler·TanStack
-                                                    Router 도입, SonarQube·Claude
-                                                    코드리뷰 CI 구성
+                                                    백엔드 토큰 계약 분석으로
+                                                    Next.js BFF 대신 SPA
+                                                    선택(정적 호스팅으로 상시
+                                                    서버 없음), 정보보호팀 접근
+                                                    통제 요건(OTP·마스킹) 반영
+                                                </li>
+                                                <li>
+                                                    Figma 변수 257개로 3단 디자인
+                                                    토큰 파이프라인 구축, React
+                                                    Compiler가 조용히 건너뛰던
+                                                    컴포넌트 11개의 원인을 찾아
+                                                    45/45 적용
+                                                </li>
+                                                <li>
+                                                    1920 시안을 390 모바일까지
+                                                    반응형 적용(화면 15개 × 폭
+                                                    8단계 가로 넘침 0),
+                                                    SonarQube·Claude 코드리뷰 CI
+                                                    구성
                                                 </li>
                                             </ul>
                                         </li>
