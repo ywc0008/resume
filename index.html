@@ -25,13 +25,6 @@
         <link href="./assets/css/common.css" rel="stylesheet" />
         <link href="./assets/css/style.css" rel="stylesheet" />
 
-        <!-- 두 모드: ?full → 경력기술서(전체), 그 외(깃헙 페이지스·인쇄) → 이력서(compact). head 에서 실행해 깜빡임 방지 -->
-        <script>
-            if (new URLSearchParams(location.search).has("full")) {
-                document.documentElement.classList.add("full");
-            }
-        </script>
-
         <!-- IE8 에서 HTML5 요소와 미디어 쿼리를 위한 HTML5 shim 와 Respond.js -->
         <!-- WARNING: Respond.js 는 당신이 file:// 을 통해 페이지를 볼 때는 동작하지 않습니다. -->
         <!--[if lt IE 9]>
@@ -304,7 +297,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             PG 파트너 어드민을 신규 구축하며
                                             아키텍처·인프라 결정 및 파운데이션
                                             구현(Vite + React 19 + Tailwind CSS
@@ -330,7 +323,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             Kotlin/Spring 백엔드의 WP 이벤트
                                             로그 마스터 관리 API 설계·구현부터
                                             어드민 화면까지 풀스택 완주, 구글시트
@@ -458,7 +451,7 @@
                                             플랫폼 웹 프론트엔드에서 디자인 시스템, JWT
                                             인증 API 레이어, Lexical 에디터·게시판,
                                             Unity WebGL 통합 담당
-                                        </li>                                        <li class="career-only">
+                                        </li>                                        <li>
                                             Figma 기반 디자인 시스템 구축
                                             <ul>
                                                 <li>
@@ -472,7 +465,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             API 통신 표준화 및 JWT 인증 시스템
                                             <ul>
                                                 <li>
@@ -495,7 +488,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             게시판 시스템 및 에디터 구현
                                             <ul>
                                                 <li>
@@ -519,7 +512,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             Unity WebGL 통합
                                             <ul>
                                                 <li>
@@ -553,7 +546,7 @@
                                             플랫폼 웹 프론트엔드에서 NICE 본인인증
                                             투표·포인트 리워드, 마이페이지, 관리자
                                             대시보드, 실시간 알림 담당
-                                        </li>                                        <li class="career-only">
+                                        </li>                                        <li>
                                             투표 등록 시스템
                                             <ul>
                                                 <li>
@@ -566,7 +559,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             마이페이지 및 포인트 관리
                                             <ul>
                                                 <li>
@@ -583,7 +576,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             관리자 대시보드
                                             <ul>
                                                 <li>
@@ -600,7 +593,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             멤버십 랜딩 페이지
                                             <ul>
                                                 <li>
@@ -613,7 +606,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             실시간 알림 시스템
                                             <ul>
                                                 <li>
@@ -626,7 +619,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             Next.js 14→15, React 18→19
                                             마이그레이션
                                             <ul>
@@ -691,7 +684,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             AI 에이전트가 읽는 디자인 시스템
                                             명세 DESIGN.md를 작성해 색
                                             토큰·타이포 스케일·컴포넌트·한글 최적화
@@ -710,7 +703,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             Turso 월 읽기 한도 80% 도달 후 쿼리
                                             플랜을 분석해 목록 쿼리를 인덱스
                                             순서로 읽고 글 수를 트리거 유지
@@ -731,7 +724,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             AI 코딩 에이전트(Claude Code)가 쓴
                                             코드 중 실제로 도는 것만 커밋되도록,
                                             매번 새 로컬 DB·Worker를 띄워 경로
@@ -755,7 +748,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             Claude Mythos로 보안 점검을 진행해
                                             미리보기 배포의 운영 시크릿 노출,
                                             피드 파서의 CPU 독점 등을 찾아
@@ -806,7 +799,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             Workers 번들 한도(gzip 3MiB) 내
                                             서버 번들 최적화
                                             <ul>
@@ -823,7 +816,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             타입 안전 콘텐츠 파이프라인 및 SEO
                                             <ul>
                                                 <li>
@@ -855,8 +848,10 @@
                                     <span class="date">2025.12 - 진행중</span>
                                     <ul class="detail">
                                         <li>
-                                            WXT + React 19 기반 Manifest V3
-                                            브라우저 익스텐션
+                                            웹페이지의 RSS/Atom 피드를 자동 감지해
+                                            원클릭으로 복사하는 브라우저 확장을
+                                            WXT + React 19(Manifest V3)로 개발,
+                                            Firefox 애드온으로 배포
                                             <ul>
                                                 <li>
                                                     Content Script ↔ Background
@@ -869,7 +864,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             SPA 환경 대응
                                             <ul>
                                                 <li>
@@ -883,7 +878,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="career-only">
+                                        <li>
                                             테스트 및 품질 관리
                                             <ul>
                                                 <li>
@@ -985,7 +980,7 @@
                                         후원)
                                     </h4>
                                     <span class="date">2026.11</span>
-                                    <p class="detail no-padding career-only">
+                                    <p class="detail no-padding">
                                         참가 신청자 5,000여 명 중 예선을 통과한
                                         100인에 선발되어 본선 진출
                                     </p>
@@ -996,7 +991,7 @@
                                         스마일게이트 희망스튜디오
                                     </h4>
                                     <span class="date">2023.08 - 2024.02</span>
-                                    <p class="detail no-padding career-only">
+                                    <p class="detail no-padding">
                                         취약계층 아동 대상 p5.js를 활용한
                                         창의코딩 멘토링
                                     </p>
@@ -1010,7 +1005,7 @@
                                         전북빅데이터기술교류공동연구회
                                     </h4>
                                     <span class="date">2023.11</span>
-                                    <ul class="detail career-only">
+                                    <ul class="detail">
                                         <li>
                                             테이크아웃 용기 쓰레기통 최적 입지
                                             선정 및 지역화폐 연계 방안 제안
@@ -1029,7 +1024,7 @@
                                     </h3>
                                     <h4 class="company">한국정보기술학회</h4>
                                     <span class="date">2023.06</span>
-                                    <ul class="detail career-only">
+                                    <ul class="detail">
                                         <li>
                                             퍼스널 컬러 진단을 통한 의상 컬러
                                             조합 추천 서비스
@@ -1075,12 +1070,6 @@
                     <a href="https://github.com/ywc0008" target="_blank"
                         >ywc0008</a
                     >. All rights reserved.
-                    <a class="mode-link only-compact" href="?full"
-                        >경력기술서 전체 보기</a
-                    >
-                    <a class="mode-link only-full" href="index.html"
-                        >이력서 요약 보기</a
-                    >
                 </p>
             </footer>
             <!-- footer -->
