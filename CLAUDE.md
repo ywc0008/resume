@@ -113,6 +113,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - Quantify scale, complexity, and impact wherever possible. A bullet without a number should prompt: "can this be measured?"
 - **Only include a number when it works in your favor.** A small figure (e.g., two-digit user counts, a handful of seed feeds) reads as "no traction" and hurts more than no number — leave it out and let the live URL speak; add it once it has grown. Numbers pulled from a repo's docs must be checked against the *current* state before use (Repo decision 2026-08-16, learned on Indieblog)
 - Use active voice. Repo convention (not from the guide): lead bullets with a strong action verb — 구축, 설계, 개선, 자동화, 최적화, 도입, 마이그레이션. Bullets that end in a bare noun phrase ("투표 등록 시스템", "관리자 대시보드") are task listings, not achievements — rewrite them
+- **No em dashes (`—`) in resume text** (Repo decision 2026-12-01): the user reads "A — B" as an AI-writing tell. Join the parts with a Korean connective ending (`~해`, `~하며`, `~로`, `~후`) or a comma, or put a list of details in parentheses. This applies to `index.html` content only, not to this file
 - List positions and projects in reverse chronological order
 
 ### Front-End Metrics Worth Quantifying
@@ -187,6 +188,7 @@ Run this before calling a content edit done:
 
 - [ ] Every achievement bullet has a number (scale, %, time, count) or an explicit reason it cannot
 - [ ] Every bullet starts with an action verb, active voice
+- [ ] No em dash in the resume: `grep -c '—' index.html` prints 0
 - [ ] No bullet is duplicated across 경력사항 and 프로젝트
 - [ ] Skills: Languages + Technologies lines present, ≤ 2 per category, no proficiency bars, everything defensible in interview
 - [ ] Every project has a live URL and/or GitHub link, and the link resolves
