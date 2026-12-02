@@ -100,7 +100,7 @@ Apply these when writing or reviewing resume **content** (wording, what to inclu
 
 경력사항 lists each company's work by project. The user chose this over the earlier split, where a company entry held summary lines and a separate 프로젝트 section held the detail (how 텔로스 used to be written), and over one long list of top-level lines per company (how 오렌지스퀘어 used to be written).
 
-- **Why**: this is the usual Korean 경력기술서 shape (company → project, each with its period, role and stack). 오렌지스퀘어 has 9 projects (2026-12-02), mostly internal admins and webviews with no public URL, which fit neither "3–5 lines per company" nor a URL-centred 프로젝트 section. Writing each project once, under its company, also removes the read-it-twice duplication of the split. The Notion portfolio uses the same company → project shape
+- **Why**: this is the usual Korean 경력기술서 shape (company → project, each with its period, role and stack). 오렌지스퀘어 has 10 projects (2026-12-03), mostly internal admins and webviews with no public URL, which fit neither "3–5 lines per company" nor a URL-centred 프로젝트 section. Writing each project once, under its company, also removes the read-it-twice duplication of the split. The Notion portfolio uses the same company → project shape
 - **Project block**: a title (what the project is, a noun phrase), its period, a grey link line only if the project is public, then one top-level line (the claim with its headline number, role words that state scope, such as "프론트엔드를 맡아", stay here) and its sub-bullets (the how). State the scope of the role, not the headcount: no "단독", "혼자" or "1인". The user removed "단독" and then "프론트엔드 1인으로" from every line on 2026-12-02 (no reason was given; do not invent one). Team size, and who else worked on the project, belong in the Notion portfolio, where the collaborators appear beside it
 - **No stack line (Repo decision 2026-12-02)**: projects carried a grey per-project stack line under the title until the user removed them all on 2026-12-02. Do not add them back. The technologies that matter are named inside the top-level line (e.g. "(React 19 + Vite + TanStack Router·Query)", "(Python + Playwright)") and in the 기술스택 section. Dropping the lines took some names off the page entirely (Storybook, React Hook Form, shadcn/ui, ESLint, Docker, HeroUI, Pydantic, Lighthouse); add one back to a bullet or to 기술스택 only if a target job listing asks for it. The grey line under the title (`work-project-meta`) now holds only a public link, for the projects that have one
 - **Order within a company**: by strength of result, not chronology. Project periods overlap heavily (two run 2026.01–11), and each block shows its own period
@@ -229,7 +229,7 @@ When making content updates to the resume:
   - Do not name these classes `project`: the `.project` rules in `style.css` belong to the retired template, and `.project ul li { font-size: 0 }` would hide the text
 - **Certification/Education Pattern**:
   - Title: `<h3>Certification/Degree Name</h3>`
-  - Issuer: `<h4 class="company">Organization Name</h4>`
+  - Issuer: `<h4 class="company">Organization Name</h4>`, for 대외활동 entries only. 자격증 entries are one line each (title + date, no issuer) since 2026-12-02: the issuers are well known and the second line cost vertical space
   - Date: `<span class="date">YYYY.MM</span>`
 - **List Styling**: Use `<ul class="detail">` for main bullet points; nested `<ul>` automatically get circle bullets
 - **Spacing Control**: Add `.add-margin-bottom` class to `<li>` elements when extra spacing needed between major items

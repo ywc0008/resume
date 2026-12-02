@@ -198,8 +198,7 @@
                                                     기획·진행(30개
                                                     규칙·팀 공유 5회), antd +
                                                     Tailwind CSS v4 + TanStack
-                                                    Query로 통일, 페이지 래퍼
-                                                    적용 43 → 176/198
+                                                    Query로 통일, 표준 페이지 래퍼 적용 약 29% → 89%(198개 화면 중 176개)
                                                     <ul>
                                                         <li>
                                                             BFF 프록시·전역 에러
@@ -219,6 +218,27 @@
                                                             8차례 동기화 뒤
                                                             컷오버), CI·SonarQube·3층
                                                             품질 게이트 재구축
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="work-project">
+                                            <h4 class="work-project-title">
+                                                운영 어드민 결제 서비스 관리 메뉴
+                                            </h4>
+                                            <span class="date"
+                                                >2026.10 - 2026.11</span
+                                            >
+                                            <ul class="detail">
+                                                <li>
+                                                    운영 어드민에 결제 서비스 관리 메뉴 11개 구축(파트너 프로비저닝 4개·거래·정산 운영 7개), 기획 목업과 API가 어긋나면 API 기준으로 범위 정리
+                                                    <ul>
+                                                        <li>
+                                                            평문 API 키·정산계좌가 쿼리 캐시와 서버 로그에 남지 않게 처리
+                                                        </li>
+                                                        <li>
+                                                            Server Action을 걷어내 저장 경로 36개를 BFF 프록시로 일원화, 쓰기 허용 전에 서버 엔드포인트 81개의 권한 검사 확인
                                                         </li>
                                                     </ul>
                                                 </li>
@@ -372,11 +392,7 @@
                                             >
                                             <ul class="detail">
                                                 <li>
-                                                    PG 파트너 어드민 프론트엔드
-                                                    구축(React 19 + Vite +
-                                                    TanStack Router·Query),
-                                                    사용자 화면 15개·단위 테스트
-                                                    601개
+                                                    PG 파트너 어드민 프론트엔드 구축(React 19 + Vite + TanStack Router·Query), 사용자 화면 15개·단위 테스트 601개
                                                     <ul>
                                                         <li>
                                                             AI 에이전트가 앱을
@@ -390,13 +406,7 @@
                                                             전·후 화면 첨부
                                                         </li>
                                                         <li>
-                                                            백엔드 토큰 계약
-                                                            분석으로 Next.js BFF
-                                                            대신 SPA 선택(정적
-                                                            호스팅으로 상시 서버
-                                                            없음), 정보보호팀
-                                                            접근 통제
-                                                            요건(OTP·마스킹) 반영
+                                                            백엔드 토큰 계약 분석으로 Next.js BFF 대신 SPA 선택(정적 호스팅으로 상시 서버 없음), 정보보호팀 접근 통제 요건(OTP·마스킹) 반영
                                                         </li>
                                                         
                                                         
@@ -406,9 +416,9 @@
                                         </li>
                                         <li class="work-project">
                                             <h4 class="work-project-title">
-                                                의존성 취약점 업데이트 자동화
+                                                의존성 보안 업데이트
                                             </h4>
-                                            <span class="date">2026.11</span>
+                                            <span class="date">2026.10 - 2026.12</span>
                                             <ul class="detail">
                                                 <li>
                                                     Renovate를 사내에 도입해 프론트엔드 레포 4곳에 취약점 버전업 PR을 자동화, 한 달간 보안 업데이트 PR 21건 머지
@@ -417,7 +427,7 @@
                                                             코드가 외부로 나가지 않게 self-hosted 러너와 오프라인 취약점 DB로 돌리고, 정보보호팀 검토에 맞춰 개인 토큰 대신 권한을 좁힌 GitHub App으로 인증
                                                         </li>
                                                         <li>
-                                                            보안 수정본만 PR로 만들고(1일 대기, 자동 머지 끔) 주 1회 lockfile 재생성으로 간접 의존성까지 보완
+                                                            Next.js 보안 취약점 공지와 금융감독원 외부접점 점검에 맞춰 공항 환전 웹·어드민의 취약 의존성 9종 업그레이드(Next.js 15.5.28·zod 3→4·swiper 11→12·xlsx 등), 입력 35,805건·엑셀 10,100셀을 대조해 차이 0건
                                                         </li>
                                                     </ul>
                                                 </li>
@@ -436,7 +446,7 @@
                                                     이벤트 로그 마스터 관리 API
                                                     설계·구현부터 어드민
                                                     화면까지 풀스택 완주,
-                                                    구글시트 356행 시드 이관
+                                                    기획 시트의 로그 정의를 DB로 이관
                                                     <ul>
                                                         <li>
                                                             테이블 3개·v5
@@ -444,15 +454,9 @@
                                                             규격·Kotest 테스트,
                                                             소프트 삭제·리비전
                                                             diff 구현, 시드 SQL
-                                                            무결성 검증(324행
-                                                            적재)
+                                                            무결성 검증
                                                         </li>
-                                                        <li>
-                                                            어드민 화면 9개
-                                                            태스크 구현 및
-                                                            Playwright E2E 검증,
-                                                            도메인 테스트 104건
-                                                        </li>
+                                                        
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -503,10 +507,6 @@
                                             <ul class="detail">
                                                 <li>
                                                     웹 프론트엔드를 개발하며 NICE 본인인증 연동 투표·포인트 리워드 구현, Next.js 14→15·React 18→19 마이그레이션 및 Server Components 초기 로딩 최적화
-                                                    <ul>
-                                                        <li>AES 암호화를 적용한 포인트 출금·계좌정보 처리, SWR 캐싱으로 포인트 조회·내역 관리</li>
-                                                        <li>관리자 대시보드 구현(회원·신고 처리, 고객 지원 티켓, 파트너십·Pro 멤버십 승인)</li>
-                                                    </ul>
                                                 </li>
                                             </ul>
                                         </li>
@@ -539,7 +539,7 @@
                                             Next.js 16 (App Router) + OpenNext
                                             기반 Cloudflare Workers 풀스택
                                             서비스를 1인 설계·구축·운영 (블로그
-                                            121곳·수집 글 6,600여 편)
+                                            138곳·글 6,500여 편)
                                             
                                         </li>
                                         <li>
@@ -641,28 +641,18 @@
                             <ul>
                                 <li class="add-margin-bottom">
                                     <h3>정보처리기사</h3>
-                                    <h4 class="company">한국산업인력공단</h4>
                                     <span class="date">2025.12</span>
                                 </li>
                                 <li class="add-margin-bottom">
                                     <h3>리눅스마스터 2급</h3>
-                                    <h4 class="company">
-                                        한국정보통신진흥협회
-                                    </h4>
                                     <span class="date">2025.10</span>
                                 </li>
                                 <li class="add-margin-bottom">
                                     <h3>ADsP</h3>
-                                    <h4 class="company">
-                                        한국데이터산업진흥원
-                                    </h4>
                                     <span class="date">2025.03</span>
                                 </li>
                                 <li>
                                     <h3>SQLD</h3>
-                                    <h4 class="company">
-                                        한국데이터산업진흥원
-                                    </h4>
                                     <span class="date">2024.06</span>
                                 </li>
                             </ul>
