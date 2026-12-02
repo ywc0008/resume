@@ -101,9 +101,10 @@ Apply these when writing or reviewing resume **content** (wording, what to inclu
 경력사항 lists each company's work by project. The user chose this over the earlier split, where a company entry held summary lines and a separate 프로젝트 section held the detail (how 텔로스 used to be written), and over one long list of top-level lines per company (how 오렌지스퀘어 used to be written).
 
 - **Why**: this is the usual Korean 경력기술서 shape (company → project, each with its period, role and stack). 오렌지스퀘어 has 10 projects (2026-12-03), mostly internal admins and webviews with no public URL, which fit neither "3–5 lines per company" nor a URL-centred 프로젝트 section. Writing each project once, under its company, also removes the read-it-twice duplication of the split. The Notion portfolio uses the same company → project shape
-- **Project block**: a title (what the project is, a noun phrase), its period, a grey link line only if the project is public, then one top-level line (the claim with its headline number, role words that state scope, such as "프론트엔드를 맡아", stay here) and its sub-bullets (the how). State the scope of the role, not the headcount: no "단독", "혼자" or "1인". The user removed "단독" and then "프론트엔드 1인으로" from every line on 2026-12-02 (no reason was given; do not invent one). Team size, and who else worked on the project, belong in the Notion portfolio, where the collaborators appear beside it
+- **Project block**: a title (what the project is, a noun phrase), a grey link line only if the project is public, then one top-level line (the claim with its headline number, role words that state scope, such as "프론트엔드를 맡아", stay here) and its sub-bullets (the how). State the scope of the role, not the headcount: no "단독", "혼자" or "1인". The user removed "단독" and then "프론트엔드 1인으로" from every line on 2026-12-02 (no reason was given; do not invent one). Team size, and who else worked on the project, belong in the Notion portfolio, where the collaborators appear beside it
 - **No stack line (Repo decision 2026-12-02)**: projects carried a grey per-project stack line under the title until the user removed them all on 2026-12-02. Do not add them back. The technologies that matter are named inside the top-level line (e.g. "(React 19 + Vite + TanStack Router·Query)", "(Python + Playwright)") and in the 기술스택 section. Dropping the lines took some names off the page entirely (Storybook, React Hook Form, shadcn/ui, ESLint, Docker, HeroUI, Pydantic, Lighthouse); add one back to a bullet or to 기술스택 only if a target job listing asks for it. The grey line under the title (`work-project-meta`) now holds only a public link, for the projects that have one
-- **Order within a company**: by strength of result, not chronology. Project periods overlap heavily (two run 2026.01–11), and each block shows its own period
+- **No per-project period (Repo decision 2026-12-03)**: the user removed the period next to each company project and the side project. Dates stay only on the company tenure line (회사 재직 기간, recruiters count years from it), 자격증, 대외활동 and 교육. Project periods live in the Notion portfolio
+- **Order within a company**: by strength of result, not chronology. Project periods overlap heavily (two run 2026.01–11), so chronology would say little anyway
 - **Side projects stay a separate section** (사이드 프로젝트); they are not company work
 
 ### Bullet Point Formula
@@ -198,7 +199,7 @@ Run this before calling a content edit done:
 - [ ] Every side project, and every public company project, has a live URL and/or GitHub link, and the link resolves
 - [ ] "프론트엔드 / Front End" appears in title, intro, and each role
 - [ ] 자기소개 starts with the role noun and is under ~50 words
-- [ ] Every company project has a title and period (no stack line), and its top-level line has a number
+- [ ] Every company project has a title (no period, no stack line), and its top-level line has a number
 - [ ] Printed to PDF, the text is selectable and the last page is not a lone footer (3 pages is the target, see One Compact Page)
 
 ## Editing Guidelines
@@ -215,7 +216,7 @@ When making content updates to the resume:
 - **Side Project Structure Pattern**:
   - Title: `<h3>Project Name</h3>`
   - URL: `<a class="company" href="URL" target="_blank">URL</a>`
-  - Period: `<span class="date">YYYY.MM - YYYY.MM</span>`
+  - No period (Repo decision 2026-12-03, see Company → Project Format)
   - Details: `<ul class="detail"><li>Main point<ul><li>Sub-point</li></ul></li></ul>`
 - **Experience Structure Pattern**:
   - Company: `<h3>Company Name</h3>`
@@ -223,7 +224,7 @@ When making content updates to the resume:
   - Period with ongoing status: `<span class="date">YYYY.MM - <span class="now-working">재직중</span></span>`
   - Projects: `<ul class="work-projects">`, one `<li class="work-project">` per project holding
     - Title: `<h4 class="work-project-title">Project Name</h4>`
-    - Period: `<span class="date">YYYY.MM - YYYY.MM</span>` (absolutely placed at the right of the project's own `li`, because `#main ul li` is `position: relative`; the title's right padding keeps clear of it)
+    - No period (Repo decision 2026-12-03). The title's 140px right padding in `style.css` dates from when a period sat there; it is harmless and can stay
     - Link line, public projects only: `<p class="work-project-meta"><a href="URL" target="_blank">domain</a></p>`. No stack list (see Content Writing Guidelines → Company → Project Format)
     - Details: `<ul class="detail"><li>Achievement<ul><li>Sub-point</li></ul></li></ul>`
   - Do not name these classes `project`: the `.project` rules in `style.css` belong to the retired template, and `.project ul li { font-size: 0 }` would hide the text
