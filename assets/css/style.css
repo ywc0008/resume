@@ -297,6 +297,9 @@ footer a {
   #main .resume-item h2 {
     break-after: avoid; /* a section heading never ends a page alone */
   }
+  #main .skill ul {
+    break-inside: avoid; /* 4 short rows: keep the skills list on one page */
+  }
   #main .experience .detail ul li {
     /* sub-bullets: 10px on screen (#main ul li — the id selector wins, so this must carry #main too);
        tighter in print so the page does not spill a lone footer onto a new page */
