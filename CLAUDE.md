@@ -42,7 +42,7 @@ No linting, building, or testing commands are configured - this is a pure static
 
 - **Layout Strategy**: The header is a flex row (`.contact-container`) holding the name (`h2`), job title (`h3`) and contact list. The absolutely positioned `header h1`, `.name-container` and `.job-container` rules in `style.css` style markup that is commented out in `index.html`
 - **Typography Hierarchy**:
-  - h2 (24px) - Section headings (경력사항, 프로젝트, 기술스택)
+  - h2 (24px) - Section headings (경력사항, 사이드 프로젝트, 기술스택)
   - h3 (18px) - Sub-headings within sections
 - **List Styling Conflict**: `common.css` removes all list styles globally (`list-style: none`), but `style.css` adds disc bullets for experience details (`list-style: disc`) and circle bullets for nested lists (`list-style: circle !important`). When editing lists, be aware of this override pattern.
 - **Responsive Considerations**: Fixed 960px width layout designed for desktop viewing
@@ -52,8 +52,7 @@ No linting, building, or testing commands are configured - this is a pure static
 The resume contains these main sections:
 - **Header**: Name/title and contact info with flexbox layout. No profile photo (see Keyword & ATS Strategy → Contact info)
 - **자기소개 (Introduction)**: Personal introduction paragraph in `<p class="introduction">`
-- **경력사항 (Experience)**: Work history with company names, dates, and nested bullet-point details
-- **프로젝트 (Projects)**: Project listings with URLs, descriptions, and technology stacks (uses `experience` class structure)
+- **경력사항 (Experience)**: Work history grouped company → project. Each company (name, position, dates) lists its projects, each with a title, period, stack line and nested bullets (see Content Writing Guidelines → Company → Project Format). There is no separate 프로젝트 section for company projects any more (folded into 경력사항 2026-12-02)
 - **사이드 프로젝트 (Side Projects)**: Personal projects separate from work projects (uses same `experience` class structure)
 - **기술스택 (Skills)**: Category text lists (`Languages: …`, `Technologies: …`, `Tools: …`) - ONLY section using `resume-item skill` class. Skill bars were retired 2026-08-16 (see Content Writing Guidelines → Skills Section)
 - **자격증 (Certifications)**: Professional certifications with issuing organizations (uses `experience` class)
@@ -73,8 +72,9 @@ The resume contains these main sections:
   - `.resume-wrapper { zoom: 0.826 }` — 960px → 210mm, so the print is the screen layout scaled to the paper width, the same in every browser, rather than each browser's own shrink-to-fit. `body`/`html` backgrounds are forced white, the card shadow removed
   - Vertical rhythm is tightened (header/section/footer padding, sub-bullet gap 10→3px) so the printout does not spill a lone footer onto an extra page. Print rules that fight `#main ul li` must carry `#main` too — the id selector wins otherwise (this bit us once)
   - `#main .resume-item h2 { top: 0 }` — the screen value `-10px` clips the section heading when a section starts a new page
-  - Break rules: `break-inside: avoid` on bullet groups (`.detail > li`), skills rows, and the intro; `break-after: avoid` on entry headings so a company/project title never ends a page alone. Deliberately **not** on tall blocks (a company entry, a whole section): an unbreakable block taller than the space left is pushed to the next page and leaves a blank gap
-  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (single full page, after the personal blog and One-Click RSS entries were removed): 4 A4 pages, selectable text, the last page carries real content (skills through education, footer), not a lone footer
+  - Break rules: `break-inside: avoid` on bullet groups (`.detail > li`), skills rows, and the intro; `break-after: avoid` on entry headings (company `h3` / `.company`, and a work project's `.work-project-title` / `.work-project-meta`) so a company/project title never ends a page alone. Deliberately **not** on tall blocks (a company entry, a whole section): an unbreakable block taller than the space left is pushed to the next page and leaves a blank gap
+  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (after the company → project format): 5 A4 pages, selectable text, the last page carries real content (the last 대외활동 entry, 교육, footer), not a lone footer. The user accepted 5 pages for now (it was 4 before the format change)
+  - The blank space at the bottom of some pages comes from `break-inside: avoid` on bullet groups, not from spacing. Tightening print spacing (project gap 14→12px, top-level bullet gap 10→6px) moved no page break and was reverted. To shorten the printout, cut lines, not spacing
   - Cmd+P checklist for the user: 용지 A4, 여백 "기본값" (Chrome takes the `@page` values), 배율 "기본값", "머리글 및 바닥글" 체크 해제 (otherwise the browser prints date/URL into the 10mm band), "배경 그래픽" not needed. After any layout or spacing change, re-run the measurement above — page count is the regression test
 
 ## Content Writing Guidelines
@@ -91,9 +91,19 @@ Apply these when writing or reviewing resume **content** (wording, what to inclu
 The page always shows everything: every section, every sub-bullet, on GitHub Pages, on a plain open, and in print. The user chose this over the 2026-09-12 split (a compact 이력서 by default, the full 경력기술서 only at `?full`), because the compact default hid most of the content from anyone who did not know about `?full`.
 
 - **Do not reintroduce a condensed view** (`career-only`, `only-full` / `only-compact`, a `?full` script, a toggle link) unless the user asks for one. Old `?full` links still work: the parameter is ignored and the same full page renders
-- **Length trade-off, accepted on purpose**: printed, the page is 4 A4 pages (2026-12-02), against the guides' "1 page under 5 years, 2 max". If one application needs a 1–2 page version, make it for that application and do not change this page to fit
+- **Length trade-off, accepted on purpose**: printed, the page is 5 A4 pages (2026-12-02), against the guides' "1 page under 5 years, 2 max". If one application needs a 1–2 page version, make it for that application and do not change this page to fit
 - **Writing rule kept from the split**: a top-level bullet must stand alone (action verb, what, one number, stack). Put the headline metric in the top-level line and let sub-bullets carry the how (approach, secondary numbers, technology detail). Never repeat a sentence across the two levels
-- **Verification after any 경력사항 / 프로젝트 edit**: print `index.html` to PDF and check the text is selectable and the last page is not a lone footer
+- **Verification after any 경력사항 / 사이드 프로젝트 edit**: print `index.html` to PDF and check the text is selectable and the last page is not a lone footer
+
+### Company → Project Format (Repo decision 2026-12-02)
+
+경력사항 lists each company's work by project. The user chose this over the earlier split, where a company entry held summary lines and a separate 프로젝트 section held the detail (how 텔로스 used to be written), and over one long list of top-level lines per company (how 오렌지스퀘어 used to be written).
+
+- **Why**: this is the usual Korean 경력기술서 shape (company → project, each with its period, role and stack). 오렌지스퀘어 has 8 projects, mostly internal admins and webviews with no public URL, which fit neither "3–5 lines per company" nor a URL-centred 프로젝트 section. Writing each project once, under its company, also removes the read-it-twice duplication of the split. The Notion portfolio uses the same company → project shape
+- **Project block**: a title (what the project is, a noun phrase), its period, a grey stack line, then one top-level line (the claim with its headline number, role words such as "프론트엔드 1인으로" / "단독" stay here) and its sub-bullets (the how)
+- **Stack line**: prefer the technologies the top-level line does not already name, so the same word rarely sits on two adjacent lines (some overlap is fine, e.g. the 텔로스 blocks and Sentry in 운영 안정화). A public link, if the project has one, goes at the end of the stack line after ` · `
+- **Order within a company**: by strength of result, not chronology. Project periods overlap heavily (two run 2026.01–11), and each block shows its own period
+- **Side projects stay a separate section** (사이드 프로젝트); they are not company work
 
 ### Bullet Point Formula
 
@@ -106,7 +116,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - **Only include a number when it works in your favor.** A small figure (e.g., two-digit user counts, a handful of seed feeds) reads as "no traction" and hurts more than no number — leave it out and let the live URL speak; add it once it has grown. Numbers pulled from a repo's docs must be checked against the *current* state before use (Repo decision 2026-08-16, learned on Indieblog)
 - Use active voice. Repo convention (not from the guide): lead bullets with a strong action verb — 구축, 설계, 개선, 자동화, 최적화, 도입, 마이그레이션. Bullets that end in a bare noun phrase ("투표 등록 시스템", "관리자 대시보드") are task listings, not achievements — rewrite them
 - **No em dashes (`—`) in resume text** (Repo decision 2026-12-01): the user reads "A — B" as an AI-writing tell. Join the parts with a Korean connective ending (`~해`, `~하며`, `~로`, `~후`) or a comma, or put a list of details in parentheses. This applies to `index.html` content only, not to this file
-- List positions and projects in reverse chronological order
+- List positions and side projects in reverse chronological order (projects inside a company are ordered by strength of result, see Company → Project Format)
 
 ### Front-End Metrics Worth Quantifying
 
@@ -120,10 +130,10 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 ### Section Priority & Ordering
 
 - 경력사항 (Work Experience) is the most important section — it should take up the majority of the page and carry the most detail. Frame bullets as contributions to the employer's **business goals**, not as a task log. Each entry needs company, title, team, and `MM/YYYY`-style dates
-- Do not repeat the same bullet in both 경력사항 and 프로젝트. If a project belongs to a job, put the metrics-bearing bullets in one place and keep the other a short pointer
+- A project that belongs to a job lives only under that company in 경력사항 (see Company → Project Format). Do not repeat it in 사이드 프로젝트
 - 교육 (Education) goes below experience unless recent grad / under ~3 years experience with weak work history. GPA only if ≥ 3.5/4.0
 - 자격증 / 대외활동 (Awards, Certifications): include only job-relevant items and quantify — TIH format `[Year] | [Quantification] | [Competition]` (e.g., "2023 | 전라북도지사상 (N팀 중 최우수) | 전북 청년 빅데이터 경진대회")
-- TIH's recommended order for ATS: summary → contact → skills → experience → education → projects → other. **Repo decision**: this resume keeps 자기소개 → 경력사항 → 프로젝트 → 사이드 프로젝트 → 기술스택 → 자격증 → 대외활동 → 교육 (skills after projects). Reordering is a deliberate layout change, not a routine content edit
+- TIH's recommended order for ATS: summary → contact → skills → experience → education → projects → other. **Repo decision**: this resume keeps 자기소개 → 경력사항 → 사이드 프로젝트 → 기술스택 → 자격증 → 대외활동 → 교육 (skills after projects; the separate 프로젝트 section was folded into 경력사항 2026-12-02). Reordering is a deliberate layout change, not a routine content edit
 - Use standard section headings; never put symbols in headings (ATS parsing)
 
 ### Professional Summary (자기소개)
@@ -131,13 +141,13 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - Under ~50 words, active voice, action words, and **start with the role noun** ("프론트엔드 개발자 …") — this is the ATS keyword anchor
 - Answer "why am I a fit for this job", not general philosophy. Lead with the strongest selling points (years, stack, domain), then working style
 - TIH suggests turning the section title itself into a < 10-word headline (e.g., "Next.js 기반 서비스 개발 3년차 프론트엔드 개발자"). **Repo decision**: heading stays "자기소개"; put the headline as the first sentence of `.introduction` instead
-- **Repo decision (2026-12-02)**: after the headline, the intro describes **how the user works**, not where. No company / side-project split, no specific metrics ("서버 중복 요청 90%" stays in the bullets; the intro says "정량적 지표를 측정하며 개선"), and no quoted tool slogans (the pstack "go deep first" line was tried and removed). The working style to convey: building the tools that let AI agents run, verify, and review their own work; tending the codebase by removing unused code and mixed patterns (framed as cultivating, not as blocking bad code, and not as something the verification tools do); starting bugs from a reproduction and a failing test; improving against measured numbers
+- **Repo decision (2026-12-02)**: after the headline, the intro describes **how the user works**, not where. No company / side-project split, no specific metrics ("서버 중복 요청 90%" stays in the bullets; the intro says "성능·품질·비용은 숫자로 재며 개선"), and no quoted tool slogans (the pstack "go deep first" line was tried and removed). The working style to convey: proposing needed improvements first and owning them from design through deploy and operation (worded as "먼저 제안하고 … 직접 맡습니다", not "혼자" / "단독", so it does not read as working alone); building the tools that let AI agents run, verify, and review their own work; tending the codebase by removing unused code and mixed patterns (framed as cultivating, not as blocking bad code, and not as something the verification tools do); starting bugs from a reproduction and a failing test; improving against measured numbers
 
-### Projects (프로젝트 / 사이드 프로젝트)
+### Projects (경력사항의 회사 프로젝트 / 사이드 프로젝트)
 
-- Include at least 2 projects; each should state the technology stack explicitly — especially modern technologies the target company uses. This helps ATS ranking and leaves a deeper impression on the reader
+- Include at least 2 projects; each should state the technology stack explicitly — especially modern technologies the target company uses. This helps ATS ranking and leaves a deeper impression on the reader. Company projects carry their stack in the stack line (see Company → Project Format)
 - Side projects signal passion and currency — technologies NOT used at the current job are a positive signal, so name them
-- **Every project links to both the code (GitHub) and the live site where possible.** Repos should have a polished README with screenshots. If a live URL is a company dev/staging domain, verify it is publicly reachable — a dead link is worse than none
+- **Every side project links to both the code (GitHub) and the live site where possible.** Repos should have a polished README with screenshots. A company project links only when it is publicly reachable (internal admins and webviews have no link). If a live URL is a company dev/staging domain, verify it is publicly reachable — a dead link is worse than none
 - Non-trivial open-source contributions or maintained OSS projects are worth their own bullet
 
 ### Skills Section (기술스택)
@@ -166,14 +176,14 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - The guide says to author in Word / Google Docs / Pages / LaTeX so ATS can parse the file, and to avoid design software (Figma, Canva, Photoshop). **Repo decision**: this semantic HTML page is the source of truth and browser print-to-PDF is the export path; that is only acceptable because the output is real text — never render text as images or rely on CSS-generated content to carry information
 - Submit as PDF with **selectable text** — never a screenshot/image. When printing this page to PDF, run the "plain-text test": copy-paste the PDF into a .txt and check nothing is missing, garbled, or reordered
 - Do not rely on headers/footers or decorative graphics to carry information (ATS may drop them)
-- Under 5 years of experience: one page preferred, two maximum. **Repo decision (2026-12-01)**: this page deliberately prints longer (4 pages as of 2026-12-02); see One Full Page
+- Under 5 years of experience: one page preferred, two maximum. **Repo decision (2026-12-01)**: this page deliberately prints longer (5 pages as of 2026-12-02); see One Full Page
 
 ### Length & Density
 
 - Everything written here is shown, so every addition still has to earn its place. Decide whether it is a top-level line (the claim, with its number) or a sub-bullet (the how)
 - Less is more: a few strong, quantified achievements beat many average ones. Do not list everything just to show quantity
 - The guide's emphasis is quantifying impact, not listing tasks — bullets that cannot show scale or outcome are candidates for rewriting with metrics first, trimming second
-- Trim order when the page feels too long: (1) task-list bullets with no metric, (2) sub-bullets that restate the parent, (3) duplicated content between 경력사항 and 프로젝트
+- Trim order when the page feels too long: (1) task-list bullets with no metric, (2) sub-bullets that restate the parent, (3) words repeated between a project's stack line and its top-level line
 
 ### Review Checklist
 
@@ -182,12 +192,12 @@ Run this before calling a content edit done:
 - [ ] Every achievement bullet has a number (scale, %, time, count) or an explicit reason it cannot
 - [ ] Every bullet starts with an action verb, active voice
 - [ ] No em dash in the resume: `grep -c '—' index.html` prints 0
-- [ ] No bullet is duplicated across 경력사항 and 프로젝트
+- [ ] No project appears in both 경력사항 and 사이드 프로젝트
 - [ ] Skills: Languages + Technologies lines present, ≤ 2 per category, no proficiency bars, everything defensible in interview
-- [ ] Every project has a live URL and/or GitHub link, and the link resolves
+- [ ] Every side project, and every public company project, has a live URL and/or GitHub link, and the link resolves
 - [ ] "프론트엔드 / Front End" appears in title, intro, and each role
 - [ ] 자기소개 starts with the role noun and is under ~50 words
-- [ ] Every 경력 top-level line has a number and names the stack, 3–5 lines per company
+- [ ] Every company project has a title, period and stack line, and its top-level line has a number
 - [ ] Printed to PDF, the text is selectable and the last page is not a lone footer (more than 2 pages is accepted, see One Full Page)
 
 ## Editing Guidelines
@@ -200,8 +210,8 @@ When making content updates to the resume:
 - **Date Formatting**: Use format `YYYY.MM - YYYY.MM` or `YYYY.MM - 진행중` for ongoing projects/jobs
 - **Ongoing Projects**: Use `진행중` for projects still in progress (not completed)
 - **Employment Duration**: When showing employment duration like "재직중(X년 Y개월)", calculate from start date to current date
-- **Chronological Order**: Projects and side projects should be ordered by date (most recent first)
-- **Project Structure Pattern**:
+- **Order**: Side projects are ordered by date (most recent first). Projects inside a company are ordered by strength of result (see Content Writing Guidelines → Company → Project Format)
+- **Side Project Structure Pattern**:
   - Title: `<h3>Project Name</h3>`
   - URL: `<a class="company" href="URL" target="_blank">URL</a>`
   - Period: `<span class="date">YYYY.MM - YYYY.MM</span>`
@@ -210,7 +220,12 @@ When making content updates to the resume:
   - Company: `<h3>Company Name</h3>`
   - Position: `<h4 class="company">Position • Team Name</h4>`
   - Period with ongoing status: `<span class="date">YYYY.MM - <span class="now-working">재직중</span></span>`
-  - Details: `<ul class="detail"><li>Achievement</li></ul>`
+  - Projects: `<ul class="work-projects">`, one `<li class="work-project">` per project holding
+    - Title: `<h4 class="work-project-title">Project Name</h4>`
+    - Period: `<span class="date">YYYY.MM - YYYY.MM</span>` (absolutely placed at the right of the project's own `li`, because `#main ul li` is `position: relative`; the title's right padding keeps clear of it)
+    - Stack line: `<p class="work-project-meta">Stack, Stack · <a href="URL" target="_blank">domain</a></p>` (link only for public projects)
+    - Details: `<ul class="detail"><li>Achievement<ul><li>Sub-point</li></ul></li></ul>`
+  - Do not name these classes `project`: the `.project` rules in `style.css` belong to the retired template, and `.project ul li { font-size: 0 }` would hide the text
 - **Certification/Education Pattern**:
   - Title: `<h3>Certification/Degree Name</h3>`
   - Issuer: `<h4 class="company">Organization Name</h4>`

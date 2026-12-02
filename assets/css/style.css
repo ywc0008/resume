@@ -173,6 +173,39 @@ header .contact-container .contact-list li span {
   font-size: 12px;
 }
 
+/* work projects: 경력사항 lists each company's projects under the company
+   header (company → project), each with its own title, period and stack line */
+.experience .work-projects {
+  margin-top: 4px;
+}
+#main .experience .work-project {
+  margin: 0 0 26px;
+}
+#main .experience .work-project:last-child {
+  margin-bottom: 0;
+}
+.experience .work-project-title {
+  padding-right: 140px; /* keep clear of the absolutely placed date */
+  color: #333;
+  font-size: 15px;
+  font-weight: bold;
+}
+.experience .work-project .date {
+  top: 2px;
+}
+.experience .work-project-meta {
+  margin-top: 2px;
+  color: #959595;
+  font-size: 12px;
+}
+.experience .work-project-meta a {
+  color: inherit;
+  text-decoration: underline;
+}
+.experience .work-project .detail {
+  margin-top: 6px;
+}
+
 /* project */
 .project ul li {
   font-size: 0;
@@ -280,8 +313,13 @@ footer a {
     break-inside: avoid;
   }
   .experience h3,
-  .experience .company {
+  .experience .company,
+  .experience .work-project-title,
+  .experience .work-project-meta {
     break-after: avoid;
+  }
+  #main .experience .work-project {
+    margin-bottom: 14px;
   }
   li,
   p {
