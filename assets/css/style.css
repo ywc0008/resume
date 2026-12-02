@@ -80,13 +80,14 @@ header .contact-container .contact-list li span {
   position: relative;
 }
 
+/* single column: sections span the full wrapper and each heading sits above
+   its body (the right-hand heading column was dropped 2026-12-02, it left a
+   quarter of the printed page empty) */
 #main > .resume-item-wrapper {
   position: relative;
   top: 0;
   left: 0;
-  width: 720px;
   padding: 40px 0 40px;
-  border-right: 1px solid #ededed;
 }
 
 #main .resume-item {
@@ -102,14 +103,8 @@ header .contact-container .contact-list li span {
   margin-bottom: 30px !important;
 }
 #main .resume-item h2 {
-  position: absolute;
-  top: -10px;
-  right: -240px;
-  z-index: 1;
-  width: 240px;
-  height: 30px;
-  padding: 0 30px;
-  font-size: 24px;
+  margin: 0 0 14px;
+  font-size: 22px;
   text-align: left;
   text-transform: capitalize;
 }
@@ -300,7 +295,7 @@ footer a {
     padding-bottom: 12px;
   }
   #main .resume-item h2 {
-    top: 0; /* -10px would be clipped when a section starts a page */
+    break-after: avoid; /* a section heading never ends a page alone */
   }
   #main .experience .detail ul li {
     /* sub-bullets: 10px on screen (#main ul li — the id selector wins, so this must carry #main too);

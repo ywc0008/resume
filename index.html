@@ -31,7 +31,8 @@
             <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
             <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
         <![endif]-->
-    </head>
+    
+</head>
     <body>
         <div class="resume-wrapper">
             <!-- header -->
@@ -153,8 +154,8 @@
                                                 >2026.08 - 2026.09</span
                                             >
                                             <p class="work-project-meta">
-                                                ESLint 9, Node 22, Vitest,
-                                                Playwright, Lighthouse
+                                                ESLint 9, Node 22, Docker,
+                                                Lighthouse
                                             </p>
                                             <ul class="detail">
                                                 <li>
@@ -164,12 +165,7 @@
                                                     Jenkins 배포 시간 59%
                                                     단축(3분 30초→1분 26초)
                                                     <ul>
-                                                        <li>
-                                                            로컬 콜드 빌드 -53%,
-                                                            dev 서버 기동 -79%,
-                                                            빌드 산출물(.next)
-                                                            -21%
-                                                        </li>
+                                                        
                                                         <li>
                                                             antd 6 전환 시 228개
                                                             파일의 deprecated API
@@ -179,25 +175,15 @@
                                                             통과(신규 이슈 0,
                                                             커버리지 83%)
                                                         </li>
-                                                        <li>
-                                                            Lighthouse A/B
-                                                            재측정으로 회귀 없음
-                                                            확인(desktop 100 /
-                                                            mobile 91), 번들 회귀
-                                                            2건 사전 차단(미조치
-                                                            시 LCP 5.6s, score
-                                                            79)
-                                                        </li>
+                                                        
                                                         <li>
                                                             peer 범위로 안 잡히던
                                                             에디터 크래시(번들에
                                                             내장된 React 18 서버
                                                             렌더러)를 격리
-                                                            재현으로 특정·해소,
-                                                            React 19 async
-                                                            transition × 모달
-                                                            데드락 해결
+                                                            재현으로 특정·해소
                                                         </li>
+                                                        
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -211,14 +197,13 @@
                                                 >2026.01 - 2026.11</span
                                             >
                                             <p class="work-project-meta">
-                                                Next.js App Router, Vitest,
-                                                Storybook, SonarQube, GitHub
-                                                Actions
+                                                Next.js App Router, Storybook,
+                                                SonarQube, GitHub Actions
                                             </p>
                                             <ul class="detail">
                                                 <li>
-                                                    프론트엔드 1인으로 운영
-                                                    어드민 표준화 기획·진행(30개
+                                                    운영 어드민 표준화
+                                                    기획·진행(30개
                                                     규칙·팀 공유 5회), antd +
                                                     Tailwind CSS v4 + TanStack
                                                     Query로 통일, 페이지 래퍼
@@ -233,21 +218,8 @@
                                                             서버 중복 요청 약 90%
                                                             감소
                                                         </li>
-                                                        <li>
-                                                            표준화 PR 7건 일괄
-                                                            롤백 뒤 세션·401
-                                                            원인(프록시 캐시,
-                                                            갱신 루프)을 찾아
-                                                            재설계·재안착
-                                                        </li>
-                                                        <li>
-                                                            ISMS 대응으로 SSR
-                                                            prefetch 전면
-                                                            제거(페이지 30곳·파일
-                                                            23개)·검색 게이트
-                                                            도입, use client
-                                                            페이지 33 → 0
-                                                        </li>
+                                                        
+                                                        
                                                         <li>
                                                             모노레포에서 독립
                                                             레포로 분리(커밋
@@ -268,30 +240,19 @@
                                                 >2026.04 - 2026.06</span
                                             >
                                             <p class="work-project-meta">
-                                                Next.js, Tailwind CSS, HeroUI,
-                                                Vitest, Playwright
+                                                Next.js, Tailwind CSS, HeroUI
                                             </p>
                                             <ul class="detail">
                                                 <li>
-                                                    프론트엔드 1인으로 호텔 예약
-                                                    웹뷰 신규 도메인 7개
+                                                    호텔 예약 웹뷰 신규 도메인의
+                                                    프론트엔드를 맡아 7개
                                                     화면(검색·목록·상세·예약·결제·구매내역·리뷰)을
                                                     Stackflow + jotai + TanStack
                                                     Query로 구축·오픈, 기존
                                                     커머스 결제를 재사용해 PG
                                                     결제까지 연결
                                                     <ul>
-                                                        <li>
-                                                            독립 워크스페이스
-                                                            부트스트랩(screen
-                                                            boundary ESLint 룰,
-                                                            DTO→도메인→repository→쿼리
-                                                            훅 계층), Figma
-                                                            디자인 토큰을
-                                                            Tailwind theme에
-                                                            편입하고 드리프트
-                                                            테스트로 고정
-                                                        </li>
+                                                        
                                                         <li>
                                                             PG 결제 중 안드로이드
                                                             뒤로가기로
@@ -305,16 +266,7 @@
                                                             호텔·커머스·배송
                                                             공통으로 추가
                                                         </li>
-                                                        <li>
-                                                            공유 로깅
-                                                            코어(WpLog)를 추출해
-                                                            호텔 로그 20종을 전
-                                                            구간에 심고 전수 검증
-                                                            실패 0,
-                                                            characterization
-                                                            테스트로 기존
-                                                            페이로드 무회귀
-                                                        </li>
+                                                        
                                                         <li>
                                                             오픈 뒤 운영 환경
                                                             필드 데이터로 LCP
@@ -330,50 +282,41 @@
                                         </li>
                                         <li class="work-project">
                                             <h4 class="work-project-title">
-                                                운영 안정화·성능 개선
+                                                웹뷰 운영 안정화·성능 개선
                                             </h4>
                                             <span class="date"
-                                                >2026.04 - 2026.09</span
+                                                >2026.04 - 진행중</span
                                             >
                                             <p class="work-project-meta">
-                                                Next.js, Docker, Sentry
+                                                Next.js, Sentry, Claude Code
                                             </p>
                                             <ul class="detail">
                                                 <li>
-                                                    운영 장애 원인 규명 및 성능
-                                                    개선으로 Sentry 1위
+                                                    알림이 하나도 없던 웹뷰에
+                                                    Sentry 알림 정책을 세워 규칙
+                                                    3종을 적용하고, 에러를
+                                                    추적해 Sentry 1위
                                                     이슈(4.1K 이벤트·3.3K
-                                                    사용자) 해소, 웹뷰 청크
-                                                    -6MB, hero 이미지
-                                                    2MB→409KB
+                                                    사용자) 등 상위 에러 해결
                                                     <ul>
+                                                        
+                                                        
                                                         <li>
-                                                            "TypeError: Load
-                                                            failed" unhandled
-                                                            rejection 2건 원인
-                                                            규명 후 401
-                                                            재시도·next-auth
-                                                            signIn
-                                                            fire-and-forget
-                                                            경로 방어(실패 테스트
-                                                            선행)
+                                                            바텀시트 포커스 트랩
+                                                            충돌로 생긴 무한
+                                                            루프(같은 원인 이슈
+                                                            8개·약 6,600건)를
+                                                            실패 테스트로 재현해
+                                                            수정
                                                         </li>
                                                         <li>
-                                                            Next 16 dev 배포
-                                                            1시간 타임아웃을 로컬
-                                                            이미지 재현으로
-                                                            @swc/helpers exports
-                                                            조건 불일치로
-                                                            특정·해소, 재발
-                                                            방지용 CI standalone
-                                                            기동 게이트 추가
+                                                            Sentry 이슈에서
+                                                            개인정보를 뺀
+                                                            식별자만 AI에 넘겨
+                                                            수정 draft PR을 여는
+                                                            파이프라인 PoC
                                                         </li>
-                                                        <li>
-                                                            미사용 에셋 -8.1MB
-                                                            제거, 엑셀 전량
-                                                            다운로드 페이지 대기
-                                                            5초→1초
-                                                        </li>
+                                                        
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -409,7 +352,7 @@
                                             <ul class="detail">
                                                 <li>
                                                     네이버·지마켓 정산 데이터
-                                                    8종 수집 도구 단독
+                                                    8종 수집 도구
                                                     개발(Python + Playwright),
                                                     재무팀 월 4~5시간 수작업을
                                                     무인 실행으로 대체해 매월
@@ -435,15 +378,7 @@
                                                             샘플링으로 규명, 출력
                                                             파일 전환으로 해결
                                                         </li>
-                                                        <li>
-                                                            지마켓 팝업 누수로
-                                                            인한 3종 연쇄 실패
-                                                            해결, 사내 보안
-                                                            솔루션 환경의 실행
-                                                            실패 해결, pytest
-                                                            0→63건, Windows 배포
-                                                            패키징
-                                                        </li>
+                                                        
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -457,15 +392,15 @@
                                             >
                                             <p class="work-project-meta">
                                                 shadcn/ui, React Hook Form, Zod,
-                                                Vitest, Playwright, SonarQube
+                                                Playwright, SonarQube
                                             </p>
                                             <ul class="detail">
                                                 <li>
                                                     PG 파트너 어드민 프론트엔드
-                                                    단독 구축(React 19 + Vite +
-                                                    TanStack Router·Query +
-                                                    Tailwind CSS v4), 사용자
-                                                    화면 15개·단위 테스트 601개
+                                                    구축(React 19 + Vite +
+                                                    TanStack Router·Query),
+                                                    사용자 화면 15개·단위 테스트
+                                                    601개
                                                     <ul>
                                                         <li>
                                                             AI 에이전트가 앱을
@@ -487,23 +422,29 @@
                                                             접근 통제
                                                             요건(OTP·마스킹) 반영
                                                         </li>
+                                                        
+                                                        
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="work-project">
+                                            <h4 class="work-project-title">
+                                                의존성 취약점 업데이트 자동화
+                                            </h4>
+                                            <span class="date">2026.11</span>
+                                            <p class="work-project-meta">
+                                                Renovate, GitHub Actions(self-hosted), GitHub App
+                                            </p>
+                                            <ul class="detail">
+                                                <li>
+                                                    Renovate를 사내에 도입해 프론트엔드 레포 4곳에 취약점 버전업 PR을 자동화, 한 달간 보안 업데이트 PR 21건 머지
+                                                    <ul>
                                                         <li>
-                                                            Figma 변수 257개로
-                                                            3단 디자인 토큰
-                                                            파이프라인 구축,
-                                                            React Compiler가
-                                                            조용히 건너뛰던
-                                                            컴포넌트 11개의
-                                                            원인을 찾아 45/45
-                                                            적용
+                                                            코드가 외부로 나가지 않게 self-hosted 러너와 오프라인 취약점 DB로 돌리고, 정보보호팀 검토에 맞춰 개인 토큰 대신 권한을 좁힌 GitHub App으로 인증
                                                         </li>
                                                         <li>
-                                                            1920 시안을 390
-                                                            모바일까지 반응형
-                                                            적용(화면 15개 × 폭
-                                                            8단계 가로 넘침 0),
-                                                            SonarQube·Claude
-                                                            코드리뷰 CI 구성
+                                                            보안 수정본만 PR로 만들고(1일 대기, 자동 머지 끔) 주 1회 lockfile 재생성으로 간접 의존성까지 보완
                                                         </li>
                                                     </ul>
                                                 </li>
@@ -567,8 +508,7 @@
                                                 >2025.09 - 2025.12</span
                                             >
                                             <p class="work-project-meta">
-                                                Next.js, TypeScript, Tailwind
-                                                CSS, Lexical,
+                                                Next.js, Lexical,
                                                 react-unity-webgl ·
                                                 <a
                                                     href="https://foodtech.telosdev.net/"
@@ -578,101 +518,10 @@
                                             </p>
                                             <ul class="detail">
                                                 <li>
-                                                    웹 프론트엔드 개발 리드로
-                                                    Next.js + TypeScript
-                                                    아키텍처 설계, JWT
-                                                    하이브리드 인증 API 통신
-                                                    표준화, Figma 디자인 토큰
-                                                    기반 디자인 시스템 구축
-                                                </li>
-                                                <li>
-                                                    Figma 기반 디자인 시스템
-                                                    구축
+                                                    웹 프론트엔드 개발 리드로 Next.js + TypeScript 아키텍처 설계, JWT 하이브리드 인증 API 통신 표준화, Figma 디자인 토큰 기반 디자인 시스템 구축
                                                     <ul>
-                                                        <li>
-                                                            디자인 토큰을
-                                                            Tailwind CSS 변수로
-                                                            체계화
-                                                        </li>
-                                                        <li>
-                                                            /test-ui 페이지로
-                                                            팀원들이 시각적으로
-                                                            확인하고 조립 가능한
-                                                            개발 환경 제공
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    API 통신 표준화 및 JWT 인증
-                                                    시스템
-                                                    <ul>
-                                                        <li>
-                                                            apiFetch 래퍼 함수로
-                                                            TypeScript 타입
-                                                            안정성 및 에러 처리
-                                                            통합
-                                                        </li>
-                                                        <li>
-                                                            Access Token(서버
-                                                            세션) + Refresh
-                                                            Token(HTTP Only
-                                                            쿠키) 하이브리드
-                                                            인증 구조
-                                                        </li>
-                                                        <li>
-                                                            401 에러 시 자동
-                                                            토큰 갱신 및 요청
-                                                            재시도 로직 구현
-                                                        </li>
-                                                        <li>
-                                                            API 가이드 문서
-                                                            작성으로 팀 전체
-                                                            개발 생산성 향상
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    게시판 시스템 및 에디터 구현
-                                                    <ul>
-                                                        <li>
-                                                            Lexical 리치 텍스트
-                                                            에디터 구현
-                                                            (plainText, HTML,
-                                                            JSON 포맷 지원, XSS
-                                                            방어)
-                                                        </li>
-                                                        <li>
-                                                            에디터 내 이미지
-                                                            업로드 기능: 드래그
-                                                            앤 드롭, 클립보드
-                                                            붙여넣기, 툴바 버튼
-                                                            3가지 방식 지원
-                                                        </li>
-                                                        <li>
-                                                            react-dropzone 드래그
-                                                            앤 드롭 파일 업로드
-                                                        </li>
-                                                        <li>
-                                                            Recharts 기반
-                                                            마이페이지 사용이력
-                                                            차트 시각화
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    Unity WebGL 통합
-                                                    <ul>
-                                                        <li>
-                                                            react-unity-webgl로
-                                                            3D 시뮬레이션 기반
-                                                            교육 콘텐츠 웹빌드
-                                                            통합
-                                                        </li>
-                                                        <li>
-                                                            웹/Unity 실시간
-                                                            양방향 통신 브릿지
-                                                            구현
-                                                        </li>
+                                                        <li>Lexical 리치 텍스트 에디터(plainText·HTML·JSON 포맷, XSS 방어)와 이미지 업로드 3가지 방식(드래그 앤 드롭·붙여넣기·툴바) 구현</li>
+                                                        <li>react-unity-webgl로 3D 시뮬레이션 교육 콘텐츠를 통합하고 웹·Unity 양방향 통신 브릿지 구현</li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -696,112 +545,10 @@
                                             </p>
                                             <ul class="detail">
                                                 <li>
-                                                    웹 프론트엔드를 개발하며
-                                                    NICE 본인인증 연동
-                                                    투표·포인트 리워드 구현,
-                                                    Next.js 14→15·React 18→19
-                                                    마이그레이션 및 Server
-                                                    Components 초기 로딩 최적화
-                                                </li>
-                                                <li>
-                                                    투표 등록 시스템
+                                                    웹 프론트엔드를 개발하며 NICE 본인인증 연동 투표·포인트 리워드 구현, Next.js 14→15·React 18→19 마이그레이션 및 Server Components 초기 로딩 최적화
                                                     <ul>
-                                                        <li>
-                                                            NICE 본인인증 API
-                                                            연동으로 리워드 투표
-                                                            필수 검증
-                                                        </li>
-                                                        <li>
-                                                            포인트 리워드 시스템
-                                                            및 투표 종료 자동화
-                                                            로직 구현
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    마이페이지 및 포인트 관리
-                                                    <ul>
-                                                        <li>
-                                                            SWR 캐싱으로 실시간
-                                                            포인트 조회 및 내역
-                                                            관리
-                                                        </li>
-                                                        <li>
-                                                            AES 암호화 적용한
-                                                            포인트 출금 및
-                                                            계좌정보 보안 처리
-                                                        </li>
-                                                        <li>
-                                                            사용자 활동 대시보드
-                                                            (투표/커뮤니티 활동
-                                                            통계)
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    관리자 대시보드
-                                                    <ul>
-                                                        <li>
-                                                            회원 관리 및 신고
-                                                            처리 시스템
-                                                            (게시글/투표/댓글)
-                                                        </li>
-                                                        <li>
-                                                            고객 지원 티켓
-                                                            시스템 및 파트너십
-                                                            신청 관리
-                                                        </li>
-                                                        <li>
-                                                            Pro 멤버십 설문조사
-                                                            승인/결제 관리
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    멤버십 랜딩 페이지
-                                                    <ul>
-                                                        <li>
-                                                            9개 섹션 풀스크린
-                                                            랜딩 페이지 및
-                                                            반응형 디자인
-                                                        </li>
-                                                        <li>
-                                                            React Hook Form +
-                                                            Zod 스키마 검증으로
-                                                            타입 안정성 확보
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    실시간 알림 시스템
-                                                    <ul>
-                                                        <li>
-                                                            SWR 폴링 방식과
-                                                            Context API로 전역
-                                                            알림 상태 관리
-                                                        </li>
-                                                        <li>
-                                                            1분 간격 자동 갱신
-                                                            및 새 알림 실시간
-                                                            추가
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    Next.js 14→15, React 18→19
-                                                    마이그레이션
-                                                    <ul>
-                                                        <li>
-                                                            async 컴포넌트 패턴
-                                                            적용 및 Dynamic
-                                                            Route Segments 타입
-                                                            안정성 개선
-                                                        </li>
-                                                        <li>
-                                                            Server Components
-                                                            활용으로 초기 로딩
-                                                            속도 최적화
-                                                        </li>
+                                                        <li>AES 암호화를 적용한 포인트 출금·계좌정보 처리, SWR 캐싱으로 포인트 조회·내역 관리</li>
+                                                        <li>관리자 대시보드 구현(회원·신고 처리, 고객 지원 티켓, 파트너십·Pro 멤버십 승인)</li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -836,25 +583,7 @@
                                             기반 Cloudflare Workers 풀스택
                                             서비스를 1인 설계·구축·운영 (블로그
                                             121곳·수집 글 6,600여 편)
-                                            <ul>
-                                                <li>
-                                                    Server Component 직접 쿼리와
-                                                    번호형 페이지네이션 중심으로
-                                                    설계해 클라이언트 패칭을
-                                                    즐겨찾기 mutation 하나로
-                                                    최소화
-                                                </li>
-                                                <li>
-                                                    별도 백엔드·수집 서버 없이
-                                                    Worker 하나가 화면과 API를
-                                                    맡고 Python 수집기는 GitHub
-                                                    Actions 크론으로 운영,
-                                                    Worker·수집기·DB
-                                                    트리거의 쓰기 소유권을
-                                                    테이블·컬럼별로 나눠
-                                                    last-write-wins 경합 차단
-                                                </li>
-                                            </ul>
+                                            
                                         </li>
                                         <li>
                                             AI 에이전트가 읽는 디자인 시스템
@@ -863,17 +592,7 @@
                                             원칙을 정하고, Tailwind CSS v4 @theme
                                             토큰으로 구현해 11개 화면 하드코딩
                                             색상 0건
-                                            <ul>
-                                                <li>
-                                                    CLAUDE.md에 연결해 Claude
-                                                    Code가 만드는 UI도 같은
-                                                    규칙을 따르게 하고, 기능 설계
-                                                    문서에서도 판단 기준으로 사용
-                                                    (예: 관리자 차트는 라이브러리
-                                                    대신 토큰을 따르는 인라인
-                                                    SVG로 설계)
-                                                </li>
-                                            </ul>
+                                            
                                         </li>
                                         <li>
                                             Turso 월 읽기 한도 80% 도달 후 쿼리
@@ -882,12 +601,7 @@
                                             컬럼으로 옮겨, 홈 요청당 DB 읽기
                                             42,549 → 271행(99.4% 감소)
                                             <ul>
-                                                <li>
-                                                    피드·RSS 화면도 1만 7천여 행
-                                                    → 200행 미만(99% 감소),
-                                                    운영 규모 데이터를 넣은 로컬
-                                                    sqld의 rows_read로 측정
-                                                </li>
+                                                
                                                 <li>
                                                     수집기의 항목별 DB 왕복을
                                                     일괄 조회로 바꿔, 10분 제한에
@@ -911,13 +625,7 @@
                                                     결함 2건 발견(1건 수정, 1건은
                                                     발송 직전 DB 재확인으로 완화)
                                                 </li>
-                                                <li>
-                                                    PR마다 타입·린트·테스트 CI,
-                                                    빌드 결과로 Worker를 띄우는
-                                                    스모크 테스트, Claude 리뷰,
-                                                    Cloudflare Access 뒤 미리보기
-                                                    배포를 통과해야 머지
-                                                </li>
+                                                
                                             </ul>
                                         </li>
                                         <li>
@@ -926,21 +634,7 @@
                                             피드 파서의 CPU 독점 등을 찾아
                                             수정, 요청마다 nonce를 발급하는
                                             CSP(15개 화면 위반 0건)와 HSTS 도입
-                                            <ul>
-                                                <li>
-                                                    피드 등록 검증에 SSRF 가드·5MB
-                                                    상한, 수집기는 소스마다 자식
-                                                    프로세스·30초·10MB 상한으로
-                                                    격리해 피드 하나가 전체 수집을
-                                                    막지 못하게 설계
-                                                </li>
-                                                <li>
-                                                    Renovate 공급망 정책(릴리스 후
-                                                    3일 대기·버전 고정)과 CI 스모크
-                                                    테스트로 의존성 업데이트발
-                                                    운영 장애 재발 방지
-                                                </li>
-                                            </ul>
+                                            
                                         </li>
                                     </ul>
                                 </li>
@@ -1056,17 +750,7 @@
                                         전북빅데이터기술교류공동연구회
                                     </h4>
                                     <span class="date">2023.11</span>
-                                    <ul class="detail">
-                                        <li>
-                                            테이크아웃 용기 쓰레기통 최적 입지
-                                            선정 및 지역화폐 연계 방안 제안
-                                        </li>
-                                        <li>
-                                            전주시 공공데이터 분석, 최단 경로
-                                            알고리즘 기반 동선 중첩도 히트맵
-                                            시각화 프로토타입 개발
-                                        </li>
-                                    </ul>
+                                    
                                 </li>
                                 <li>
                                     <h3>
@@ -1075,17 +759,7 @@
                                     </h3>
                                     <h4 class="company">한국정보기술학회</h4>
                                     <span class="date">2023.06</span>
-                                    <ul class="detail">
-                                        <li>
-                                            퍼스널 컬러 진단을 통한 의상 컬러
-                                            조합 추천 서비스
-                                        </li>
-                                        <li>
-                                            Dlib/OpenCV 얼굴 분석 + K-Means
-                                            클러스터링으로 피부톤 자동 분류 및
-                                            최적 의류 조합 추천 시스템 개발
-                                        </li>
-                                    </ul>
+                                    
                                 </li>
                             </ul>
                         </div>

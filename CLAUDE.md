@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A static HTML5/CSS3 online resume (CV) website for a Korean front-end developer. This is a simple static website with no build process or dependencies beyond basic web technologies.
 
-The single `index.html` is one document that always shows **everything** (every section, every sub-bullet), on screen and in print. The compact/full two-mode split of 2026-09-12 was retired on 2026-12-01; see Content Writing Guidelines → One Full Page.
+The single `index.html` is one compact document (3 printed A4 pages), the same on screen and in print, with no view modes. The detail behind each line lives in the Notion portfolio. See Content Writing Guidelines → One Compact Page.
 
 ## Architecture
 
@@ -42,7 +42,7 @@ No linting, building, or testing commands are configured - this is a pure static
 
 - **Layout Strategy**: The header is a flex row (`.contact-container`) holding the name (`h2`), job title (`h3`) and contact list. The absolutely positioned `header h1`, `.name-container` and `.job-container` rules in `style.css` style markup that is commented out in `index.html`
 - **Typography Hierarchy**:
-  - h2 (24px) - Section headings (경력사항, 사이드 프로젝트, 기술스택)
+  - h2 (22px) - Section headings (경력사항, 사이드 프로젝트, 기술스택), placed above each section's body
   - h3 (18px) - Sub-headings within sections
 - **List Styling Conflict**: `common.css` removes all list styles globally (`list-style: none`), but `style.css` adds disc bullets for experience details (`list-style: disc`) and circle bullets for nested lists (`list-style: circle !important`). When editing lists, be aware of this override pattern.
 - **Responsive Considerations**: Fixed 960px width layout designed for desktop viewing
@@ -64,16 +64,16 @@ The resume contains these main sections:
 
 - **Fixed Width Layout**: 960px container with centered positioning
 - **Header Layout**: Uses `display: flex` with `align-items: end` for contact container
-- **Section Positioning**: Main content uses absolute positioning for section headers (right: -240px)
+- **Single Column**: each section's `h2` sits above its body in normal flow, and the body spans the full 960px wrapper (840px of text inside the 60px side padding). The right-hand heading column (a 720px body with headings at `right: -240px`) was dropped 2026-12-02: in print it left a quarter of every page empty
 - **Korean Typography**: Noto Sans Korean font family specifically for Korean text rendering
 - **Icon Integration**: Font Awesome icons positioned absolutely within contact list items
 - **Print Support (Cmd+P → PDF)**: `assets/css/style.css` ends with an `@page` rule and an `@media print` block that make the printout deterministic instead of depending on browser defaults. Printing produces the whole page. What the block does, and why:
   - `@page { size: A4; margin: 10mm 0 }` — fixes paper and margins so the browser's default margins do not stack on top of the page's own side padding (the "double margin" look). Side margin is 0 because the wrapper's 60px padding already provides it
   - `.resume-wrapper { zoom: 0.826 }` — 960px → 210mm, so the print is the screen layout scaled to the paper width, the same in every browser, rather than each browser's own shrink-to-fit. `body`/`html` backgrounds are forced white, the card shadow removed
   - Vertical rhythm is tightened (header/section/footer padding, sub-bullet gap 10→3px) so the printout does not spill a lone footer onto an extra page. Print rules that fight `#main ul li` must carry `#main` too — the id selector wins otherwise (this bit us once)
-  - `#main .resume-item h2 { top: 0 }` — the screen value `-10px` clips the section heading when a section starts a new page
+  - `#main .resume-item h2 { break-after: avoid }` — a section heading never ends a page alone (headings flow above their body since the single-column change)
   - Break rules: `break-inside: avoid` on bullet groups (`.detail > li`), skills rows, and the intro; `break-after: avoid` on entry headings (company `h3` / `.company`, and a work project's `.work-project-title` / `.work-project-meta`) so a company/project title never ends a page alone. Deliberately **not** on tall blocks (a company entry, a whole section): an unbreakable block taller than the space left is pushed to the next page and leaves a blank gap
-  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (after the company → project format): 5 A4 pages, selectable text, the last page carries real content (the last 대외활동 entry, 교육, footer), not a lone footer. The user accepted 5 pages for now (it was 4 before the format change)
+  - Measured with Chromium `page.pdf` and `preferCSSPageSize`, every page rasterized and inspected. 2026-12-02 (after the compact rewrite and the single-column layout): 3 A4 pages, selectable text, the last page carries 기술스택 through 교육 and the footer. History: 4 pages before the company → project format, 5 after it, 3 after the compact rewrite
   - The blank space at the bottom of some pages comes from `break-inside: avoid` on bullet groups, not from spacing. Tightening print spacing (project gap 14→12px, top-level bullet gap 10→6px) moved no page break and was reverted. To shorten the printout, cut lines, not spacing
   - Cmd+P checklist for the user: 용지 A4, 여백 "기본값" (Chrome takes the `@page` values), 배율 "기본값", "머리글 및 바닥글" 체크 해제 (otherwise the browser prints date/URL into the 10mm band), "배경 그래픽" not needed. After any layout or spacing change, re-run the measurement above — page count is the regression test
 
@@ -86,22 +86,23 @@ Sources:
 
 Apply these when writing or reviewing resume **content** (wording, what to include), as opposed to the markup rules in Editing Guidelines below. Where this repo deliberately deviates from a guide, the deviation is noted inline as "Repo decision".
 
-### One Full Page (Repo decision 2026-12-01)
+### One Compact Page (Repo decisions 2026-12-01, 2026-12-02)
 
-The page always shows everything: every section, every sub-bullet, on GitHub Pages, on a plain open, and in print. The user chose this over the 2026-09-12 split (a compact 이력서 by default, the full 경력기술서 only at `?full`), because the compact default hid most of the content from anyone who did not know about `?full`.
+`index.html` is one document, the same on GitHub Pages, on a plain open, and in print. On 2026-12-01 the user retired the 2026-09-12 split (a compact 이력서 by default, the full 경력기술서 only at `?full`), because the compact default hid most of the content from anyone who did not know about `?full`. On 2026-12-02 the user made that one page compact (3 printed pages, down from 5) after comparing it with a peer's compact resume: the resume carries the claims and numbers, the Notion portfolio carries the process and judgment. Nothing is hidden any more, because the detail has its own home.
 
-- **Do not reintroduce a condensed view** (`career-only`, `only-full` / `only-compact`, a `?full` script, a toggle link) unless the user asks for one. Old `?full` links still work: the parameter is ignored and the same full page renders
-- **Length trade-off, accepted on purpose**: printed, the page is 5 A4 pages (2026-12-02), against the guides' "1 page under 5 years, 2 max". If one application needs a 1–2 page version, make it for that application and do not change this page to fit
+- **Do not reintroduce a condensed view** (`career-only`, `only-full` / `only-compact`, a `?full` script, a toggle link) unless the user asks for one. Old `?full` links still work: the parameter is ignored and the same page renders
+- **Length**: 3 A4 pages (2026-12-02). The guides say 1 page under 5 years, 2 max; 3 is the user's choice. If one application needs 1–2 pages, make it for that application and do not change this page to fit
+- **Per project: one top-level line and at most 2 sub-lines**, the strongest ones (a number, or a diagnosis story). A sub-line that drops out goes to the Notion portfolio if it is not there already, so it is moved, not lost. A side project may keep several top-level lines, each with at most 1 sub-line
 - **Writing rule kept from the split**: a top-level bullet must stand alone (action verb, what, one number, stack). Put the headline metric in the top-level line and let sub-bullets carry the how (approach, secondary numbers, technology detail). Never repeat a sentence across the two levels
-- **Verification after any 경력사항 / 사이드 프로젝트 edit**: print `index.html` to PDF and check the text is selectable and the last page is not a lone footer
+- **Verification after any 경력사항 / 사이드 프로젝트 edit**: print `index.html` to PDF and check the text is selectable, the page count is still 3, and the last page is not a lone footer
 
 ### Company → Project Format (Repo decision 2026-12-02)
 
 경력사항 lists each company's work by project. The user chose this over the earlier split, where a company entry held summary lines and a separate 프로젝트 section held the detail (how 텔로스 used to be written), and over one long list of top-level lines per company (how 오렌지스퀘어 used to be written).
 
-- **Why**: this is the usual Korean 경력기술서 shape (company → project, each with its period, role and stack). 오렌지스퀘어 has 8 projects, mostly internal admins and webviews with no public URL, which fit neither "3–5 lines per company" nor a URL-centred 프로젝트 section. Writing each project once, under its company, also removes the read-it-twice duplication of the split. The Notion portfolio uses the same company → project shape
-- **Project block**: a title (what the project is, a noun phrase), its period, a grey stack line, then one top-level line (the claim with its headline number, role words such as "프론트엔드 1인으로" / "단독" stay here) and its sub-bullets (the how)
-- **Stack line**: prefer the technologies the top-level line does not already name, so the same word rarely sits on two adjacent lines (some overlap is fine, e.g. the 텔로스 blocks and Sentry in 운영 안정화). A public link, if the project has one, goes at the end of the stack line after ` · `
+- **Why**: this is the usual Korean 경력기술서 shape (company → project, each with its period, role and stack). 오렌지스퀘어 has 9 projects (2026-12-02), mostly internal admins and webviews with no public URL, which fit neither "3–5 lines per company" nor a URL-centred 프로젝트 section. Writing each project once, under its company, also removes the read-it-twice duplication of the split. The Notion portfolio uses the same company → project shape
+- **Project block**: a title (what the project is, a noun phrase), its period, a grey stack line, then one top-level line (the claim with its headline number, role words that state scope, such as "프론트엔드를 맡아", stay here) and its sub-bullets (the how). State the scope of the role, not the headcount: no "단독", "혼자" or "1인". The user removed "단독" and then "프론트엔드 1인으로" from every line on 2026-12-02 (no reason was given; do not invent one). Team size, and who else worked on the project, belong in the Notion portfolio, where the collaborators appear beside it
+- **Stack line**: prefer the technologies the top-level line does not already name, so the same word rarely sits on two adjacent lines (some overlap is fine, e.g. the 텔로스 blocks and Sentry in 운영 안정화). Keep it short and list only what is specific to that project: a tool most of the company's projects share (at 오렌지스퀘어, Vitest and Playwright) is left out, since the 기술스택 section and the bullets ("테스트 601개", "실패 테스트 선행") already show it (Repo decision 2026-12-02: the stack line is the keyword entry ticket, the top-level line is the differentiator). Keep a shared tool only where it defines the project (Playwright in PG 파트너 어드민, the agent verification environment). Next.js stays because it names the project's framework, and the company's projects do not all share it (PG 파트너 어드민 is a Vite SPA, the settlement tool is Python, the WP backend is Kotlin). A public link, if the project has one, goes at the end of the stack line after ` · `
 - **Order within a company**: by strength of result, not chronology. Project periods overlap heavily (two run 2026.01–11), and each block shows its own period
 - **Side projects stay a separate section** (사이드 프로젝트); they are not company work
 
@@ -141,7 +142,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - Under ~50 words, active voice, action words, and **start with the role noun** ("프론트엔드 개발자 …") — this is the ATS keyword anchor
 - Answer "why am I a fit for this job", not general philosophy. Lead with the strongest selling points (years, stack, domain), then working style
 - TIH suggests turning the section title itself into a < 10-word headline (e.g., "Next.js 기반 서비스 개발 3년차 프론트엔드 개발자"). **Repo decision**: heading stays "자기소개"; put the headline as the first sentence of `.introduction` instead
-- **Repo decision (2026-12-02)**: after the headline, the intro describes **how the user works**, not where. No company / side-project split, no specific metrics ("서버 중복 요청 90%" stays in the bullets; the intro says "성능·품질·비용은 숫자로 재며 개선"), and no quoted tool slogans (the pstack "go deep first" line was tried and removed). The working style to convey: proposing needed improvements first and owning them from design through deploy and operation (worded as "먼저 제안하고 … 직접 맡습니다", not "혼자" / "단독", so it does not read as working alone); building the tools that let AI agents run, verify, and review their own work; tending the codebase by removing unused code and mixed patterns (framed as cultivating, not as blocking bad code, and not as something the verification tools do); starting bugs from a reproduction and a failing test; improving against measured numbers
+- **Repo decision (2026-12-02)**: after the headline, the intro describes **how the user works**, not where. No company / side-project split, no specific metrics ("서버 중복 요청 90%" stays in the bullets; the intro says "성능·품질·비용은 숫자로 재며 개선"), and no quoted tool slogans (the pstack "go deep first" line was tried and removed). The working style to convey: proposing needed improvements first and owning them from design through deploy and operation (worded as "먼저 제안하고 … 직접 맡습니다"; no "혼자", "단독" or "1인", see Company → Project Format); building the tools that let AI agents run, verify, and review their own work; tending the codebase by removing unused code and mixed patterns (framed as cultivating, not as blocking bad code, and not as something the verification tools do); starting bugs from a reproduction and a failing test; improving against measured numbers
 
 ### Projects (경력사항의 회사 프로젝트 / 사이드 프로젝트)
 
@@ -176,11 +177,11 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 - The guide says to author in Word / Google Docs / Pages / LaTeX so ATS can parse the file, and to avoid design software (Figma, Canva, Photoshop). **Repo decision**: this semantic HTML page is the source of truth and browser print-to-PDF is the export path; that is only acceptable because the output is real text — never render text as images or rely on CSS-generated content to carry information
 - Submit as PDF with **selectable text** — never a screenshot/image. When printing this page to PDF, run the "plain-text test": copy-paste the PDF into a .txt and check nothing is missing, garbled, or reordered
 - Do not rely on headers/footers or decorative graphics to carry information (ATS may drop them)
-- Under 5 years of experience: one page preferred, two maximum. **Repo decision (2026-12-01)**: this page deliberately prints longer (5 pages as of 2026-12-02); see One Full Page
+- Under 5 years of experience: one page preferred, two maximum. **Repo decision (2026-12-01)**: this page prints 3 pages (2026-12-02); see One Compact Page
 
 ### Length & Density
 
-- Everything written here is shown, so every addition still has to earn its place. Decide whether it is a top-level line (the claim, with its number) or a sub-bullet (the how)
+- Everything written here is shown, so every addition still has to earn its place. Decide whether it is a top-level line (the claim, with its number) or a sub-bullet (the how). A project holds at most 2 sub-lines; adding one means dropping a weaker one to the portfolio (see One Compact Page)
 - Less is more: a few strong, quantified achievements beat many average ones. Do not list everything just to show quantity
 - The guide's emphasis is quantifying impact, not listing tasks — bullets that cannot show scale or outcome are candidates for rewriting with metrics first, trimming second
 - Trim order when the page feels too long: (1) task-list bullets with no metric, (2) sub-bullets that restate the parent, (3) words repeated between a project's stack line and its top-level line
@@ -198,7 +199,7 @@ Run this before calling a content edit done:
 - [ ] "프론트엔드 / Front End" appears in title, intro, and each role
 - [ ] 자기소개 starts with the role noun and is under ~50 words
 - [ ] Every company project has a title, period and stack line, and its top-level line has a number
-- [ ] Printed to PDF, the text is selectable and the last page is not a lone footer (more than 2 pages is accepted, see One Full Page)
+- [ ] Printed to PDF, the text is selectable and the last page is not a lone footer (3 pages is the target, see One Compact Page)
 
 ## Editing Guidelines
 
@@ -232,7 +233,7 @@ When making content updates to the resume:
   - Date: `<span class="date">YYYY.MM</span>`
 - **List Styling**: Use `<ul class="detail">` for main bullet points; nested `<ul>` automatically get circle bullets
 - **Spacing Control**: Add `.add-margin-bottom` class to `<li>` elements when extra spacing needed between major items
-- **No view-mode markup**: the two-mode classes (`career-only`, `only-full`, `only-compact`, `mode-link`) and the `<head>` script that read `?full` were removed 2026-12-01. Do not add them back (see Content Writing Guidelines → One Full Page)
+- **No view-mode markup**: the two-mode classes (`career-only`, `only-full`, `only-compact`, `mode-link`) and the `<head>` script that read `?full` were removed 2026-12-01. Do not add them back (see Content Writing Guidelines → One Compact Page)
 - **Skills List** (replaces the retired skill-bar markup): one `<li>` per category, `<h3>` for the category label and `<p class="skill-list">` for the comma-separated items — `<li><h3>Languages</h3><p class="skill-list">HTML, CSS, JavaScript, TypeScript</p></li>`. Never reintroduce `<div class="skill-bar">` / `style="width: XX%"`
 - **HTML Validation Rules**:
   - Never nest heading tags (e.g., `<h3>` inside `<h3>`)
