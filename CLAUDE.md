@@ -154,7 +154,7 @@ Every achievement bullet should follow: **Action verb + specific work + measurab
 
 - Include at least 2 projects; each should state the technology stack explicitly — especially modern technologies the target company uses. This helps ATS ranking and leaves a deeper impression on the reader. Company projects name their key stack inside the top-level line; there is no per-project stack line (see Company → Project Format)
 - Side projects signal passion and currency — technologies NOT used at the current job are a positive signal, so name them
-- **Every side project links to both the code (GitHub) and the live site where possible.** Repos should have a polished README with screenshots. A company project links only when it is publicly reachable (internal admins and webviews have no link). If a live URL is a company dev/staging domain, verify it is publicly reachable — a dead link is worse than none
+- **Every side project links to both the code (GitHub) and the live site where possible.** Repos should have a polished README with screenshots. A company project links only when it is publicly reachable (internal admins and webviews have no link). If a live URL is a company dev/staging domain, verify it is publicly reachable — a dead link is worse than none. 푸드테크 디지털 통합 플랫폼 has no link by the user's choice (2026-12-06): the site is reachable but they judged it too thin to show, so do not add the link back
 - Non-trivial open-source contributions or maintained OSS projects are worth their own bullet
 
 ### Skills Section (기술스택)
