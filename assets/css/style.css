@@ -142,6 +142,13 @@ header .contact-container .contact-list li span {
   color: #bbb;
   font-size: 12px;
 }
+/* one line under the company header: what the company's product is and
+   which part of it this person built */
+.experience .company-summary {
+  margin: -7px 0 16px;
+  color: #333;
+  font-size: 14px;
+}
 .experience .detail {
   font-size: 14px;
   margin-top: 8px;
