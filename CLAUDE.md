@@ -109,6 +109,7 @@ Apply these when writing or reviewing resume **content** (wording, what to inclu
 - **No per-project period (Repo decision 2026-12-03)**: the user removed the period next to each company project and the side project. Dates stay only on the company tenure line (회사 재직 기간, recruiters count years from it), 자격증, 대외활동 and 교육. Project periods live in the Notion portfolio
 - **텔로스 projects carry no number (Repo decision 2026-12-03)**: neither project had users to measure, and the user moved to 오렌지스퀘어 right after 푸드테크 was built. Their lines state scope (what was designed and built) instead. A review should not flag them, and no number should be invented for them
 - **Order within a company**: by strength of result, not chronology. Project periods overlap heavily (two run 2026.01–11), so chronology would say little anyway
+- **Company summary line (Repo decision 2026-12-06)**: one `<p class="company-summary">` under the company header, before the project list, saying what the company's product is and which part the user built (the shape a senior colleague's resume uses). 오렌지스퀘어 has one; 텔로스 has none until the user supplies a line. Use only figures the company has published. The line says "누적 가입자 300만, MAU 약 60만", both checked against published sources on 2026-12-06 (누적 앱 가입자 약 300만: the 디지털타임스 article reposted on orangesquare.kr, 2026-04; MAU 약 60만, a three-month average: 이코노미스트 2026-08-14). "이용자 400만, MAU 50만" from a colleague's resume could not be found in a published source and was not used; change the figures only from a published source
 - **Side projects stay a separate section** (사이드 프로젝트); they are not company work
 
 ### Bullet Point Formula
@@ -247,7 +248,7 @@ When making content updates to the resume:
   - Always wrap contact list URLs in `<a>` tags with appropriate Font Awesome icon in `<span><i class="fa fa-*"></i></span>`
 - **Date Logic Verification**:
   - Employment duration calculations must be accurate from start date to current date
-  - Education periods should be realistic (typical 4-year university: ~4 years, with 복수전공 possibly longer)
+  - 교육 shows the graduation month only (`2025.02`), with "졸업" in the title (Repo decision 2026-12-06): the user dropped the start year so the entry does not read as a ten-year enrollment. Do not restore the `2015.03 - 2025.02` period or the "(졸업)" suffix on the date
   - Certification dates must not be in the future
 - **Footer Updates**: When a new year begins, update footer copyright year: `© YYYY`
 
