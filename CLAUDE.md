@@ -117,7 +117,7 @@ Apply these when writing or reviewing resume **content** (wording, what to inclu
 Every achievement bullet should follow: **Action verb + specific work + measurable outcome + technology** (TIH phrasing: `[Accomplishment summary]: [Action] that resulted in [quantifiable outcome]`).
 
 - Bad: "웹사이트 개발 (HTML, CSS, JavaScript 사용)" — generic, no scale or impact
-- Good (existing example in this resume): "한 요청 안에서 여러 번 실행되던 API 서비스 팩토리를 React cache로 묶어 서버 중복 요청 약 90% 감소"
+- Good (existing example in this resume): "한 요청 안에서 여러 번 실행되던 API 서비스 팩토리를 React cache로 묶어 요청당 1회 실행으로 축소"
 - Guide's model bullet: "Built a performant e-commerce website that allowed users to browse from hundreds of items, add to their cart and checkout with PayPal. The site has 20k MAU, loads under 2 seconds and a Lighthouse score of 98. Technologies used: Next.js, React, GraphQL, CSS modules" — note the order: what the product does (feature scope) → **scale, complexity, and impact** numbers → the stack. Generic bullets like "built a website" get filtered out
 - Quantify scale, complexity, and impact wherever possible. A bullet without a number should prompt: "can this be measured?"
 - **Only include a number when it works in your favor.** A small figure (e.g., two-digit user counts, a handful of seed feeds) reads as "no traction" and hurts more than no number — leave it out and let the live URL speak; add it once it has grown. Numbers pulled from a repo's docs must be checked against the *current* state before use (Repo decision 2026-08-16, learned on Indieblog)
